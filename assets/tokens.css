@@ -1,0 +1,174 @@
+/* Shared Slate-Teal Design Tokens & Base Primitives
+   Used across portfolio/index.html and portfolio/dashboards/*.html */
+
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+:root,
+:root[data-theme="light"] {
+  --bg: #f6f8f9;
+  --surface: #ffffff;
+  --surface-alt: #eef2f5;
+  --surface-2: #eef2f5;
+  --border: rgba(15, 23, 36, 0.09);
+  --border-strong: rgba(15, 23, 36, 0.16);
+  --text: #0f1724;
+  --body: #3b4758;
+  --muted: #647184;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-bg: rgba(15, 118, 110, 0.08);
+  --accent-soft: rgba(15, 118, 110, 0.10);
+  --accent-rgb: 15, 118, 110;
+  --cohort-rgb: 15, 118, 110;
+  --btn-primary-bg: #0f766e;
+  --btn-primary-hover: #115e59;
+  --btn-primary-text: #ffffff;
+  --green: #15803d;
+  --green-bg: rgba(21, 128, 61, 0.08);
+  --red: #dc2626;
+  --red-bg: rgba(220, 38, 38, 0.08);
+  --amber: #b45309;
+  --amber-bg: rgba(180, 83, 9, 0.08);
+  --code-bg: #f1f5f7;
+  --nav-bg: rgba(246, 248, 249, 0.90);
+  --grid: rgba(15, 23, 36, 0.06);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 36, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 23, 36, 0.06);
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b0f14;
+  --surface: #121820;
+  --surface-alt: #18212c;
+  --surface-2: #18212c;
+  --border: rgba(238, 242, 246, 0.09);
+  --border-strong: rgba(238, 242, 246, 0.16);
+  --text: #eef2f6;
+  --body: #a5b1c0;
+  --muted: #7c899a;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-bg: rgba(45, 212, 191, 0.11);
+  --accent-soft: rgba(45, 212, 191, 0.14);
+  --accent-rgb: 45, 212, 191;
+  --cohort-rgb: 45, 212, 191;
+  --btn-primary-bg: #eef2f6;
+  --btn-primary-hover: #ffffff;
+  --btn-primary-text: #0b0f14;
+  --green: #4cc38a;
+  --green-bg: rgba(76, 195, 138, 0.12);
+  --red: #e5484d;
+  --red-bg: rgba(229, 72, 77, 0.12);
+  --amber: #f59e0b;
+  --amber-bg: rgba(245, 158, 11, 0.12);
+  --code-bg: #080b0f;
+  --nav-bg: rgba(11, 15, 20, 0.90);
+  --grid: rgba(238, 242, 246, 0.07);
+  --shadow-sm: none;
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--body);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease);
+}
+
+h1, h2, h3, h4 {
+  color: var(--text);
+  font-weight: 500;
+  margin-top: 0;
+}
+
+a {
+  color: inherit;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+  transition: color 150ms var(--ease), background-color 150ms var(--ease), border-color 150ms var(--ease), transform 150ms var(--ease);
+}
+
+.btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+}
+
+.btn-primary:hover {
+  background-color: var(--btn-primary-hover);
+  border-color: var(--btn-primary-hover);
+  color: var(--btn-primary-text);
+}
+
+.btn-hero {
+  height: 44px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+
+.btn-quiet {
+  border-color: var(--border);
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--muted);
+}
+
+.btn-quiet:hover {
+  background-color: var(--surface-alt);
+  border-color: var(--border-strong);
+  color: var(--text);
+}

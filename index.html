@@ -7,360 +7,1060 @@
   <meta name="description" content="Portfolio of Daffa Ahmadhan Khusumah — Data Analyst, IT Support &amp; Systems Automation Engineer, and IoT Specialist." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/tokens.css" />
   <style>
-    :root[data-theme="light"] {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-alt: #f1f5f9;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text: #0f172a;
-      --body: #334155;
-      --muted: #64748b;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-bg: #eff6ff;
-      --green: #059669;
-      --green-bg: #ecfdf5;
-      --red: #dc2626;
-      --red-bg: #fef2f2;
-      --amber: #b45309;
-      --amber-bg: #fffbeb;
-      --code-bg: #f8fafc;
-      --nav-bg: rgba(255, 255, 255, 0.92);
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
     }
-    :root[data-theme="dark"] {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-alt: #0f172a;
-      --border: #334155;
-      --border-strong: #475569;
-      --text: #f8fafc;
-      --body: #cbd5e1;
-      --muted: #94a3b8;
-      --accent: #60a5fa;
-      --accent-hover: #3b82f6;
-      --accent-bg: rgba(96, 165, 250, 0.14);
-      --green: #34d399;
-      --green-bg: rgba(52, 211, 153, 0.14);
-      --red: #f87171;
-      --red-bg: rgba(248, 113, 113, 0.14);
-      --amber: #fbbf24;
-      --amber-bg: rgba(251, 191, 36, 0.12);
-      --code-bg: #0b1120;
-      --nav-bg: rgba(15, 23, 42, 0.90);
-      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-      --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.45);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background-color: var(--bg);
-      color: var(--body);
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      font-size: 15.5px;
-      line-height: 1.65;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-    h1, h2, h3, h4 { color: var(--text); }
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    a { color: inherit; }
-    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
 
-    /* Navigation */
+    /* Header & Navigation */
     .site-header {
-      position: sticky; top: 0; z-index: 40;
-      background: var(--nav-bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--nav-bg);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; min-height: 64px; flex-wrap: wrap; padding: 8px 0;
-    }
-    .brand {
-      font-weight: 800; font-size: 16px; text-decoration: none;
-      color: var(--text); display: flex; align-items: center; gap: 10px;
-    }
-    .brand-mark {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 32px; height: 32px; border-radius: 8px;
-      background: var(--accent); color: #ffffff; font-size: 14px; font-weight: 700;
-    }
-    .nav-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 14px; font-weight: 500; color: var(--muted); }
-    .nav-links a { text-decoration: none; transition: color 0.15s; }
-    .nav-links a:hover { color: var(--accent); }
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    /* Buttons */
-    .btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      text-decoration: none; cursor: pointer; box-shadow: var(--shadow);
-      transition: border-color 0.15s, color 0.15s, background 0.15s, transform 0.15s;
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 64px;
     }
-    .btn:hover { border-color: var(--accent); color: var(--accent); }
-    .btn-primary {
-      background: var(--accent); border-color: var(--accent); color: #ffffff;
+
+    .brand {
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 1;
+      text-decoration: none;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
     }
-    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #ffffff; }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    :root[data-theme="dark"] .brand-mark {
+      color: #0b0f14;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 150ms var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+    }
+
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 12px 0 16px;
+    }
+
+    .mobile-nav.open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-nav-list a {
+      display: flex;
+      align-items: center;
+      height: 36px;
+      padding: 0 8px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--body);
+      transition: background-color 150ms var(--ease), color 150ms var(--ease);
+    }
+
+    .mobile-nav-list a:hover {
+      background-color: var(--surface-alt);
+      color: var(--text);
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+      }
+      .menu-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 0 16px;
+      }
+      .nav-actions .dropdown {
+        display: none;
+      }
+      #themeToggle {
+        padding: 0 10px;
+        font-size: 12.5px;
+      }
+    }
 
     /* Dropdown */
-    .dropdown { position: relative; }
+    .dropdown {
+      position: relative;
+    }
+
     .dropdown-menu {
-      display: none; position: absolute; right: 0; top: 100%; margin-top: 6px;
-      min-width: 220px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 10px; padding: 6px; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14); z-index: 50;
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      min-width: 224px;
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      box-shadow: var(--shadow-md);
+      z-index: 50;
     }
-    .dropdown.open .dropdown-menu { display: block; }
+
+    .dropdown.open .dropdown-menu {
+      display: block;
+    }
+
     .dropdown-menu a {
-      display: block; padding: 9px 12px; border-radius: 6px; font-size: 13px;
-      font-weight: 500; color: var(--text); text-decoration: none;
+      display: flex;
+      align-items: center;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease);
     }
-    .dropdown-menu a:hover { background: var(--accent-bg); color: var(--accent); }
+
+    .dropdown-menu a:hover {
+      background-color: var(--accent-bg);
+      color: var(--accent);
+    }
 
     /* Hero */
-    .hero { padding: 52px 0 44px; border-bottom: 1px solid var(--border); }
-    .hero-grid { display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 40px; align-items: center; }
-    @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } }
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600;
-      padding: 5px 12px; border-radius: 999px; background: var(--green-bg); color: var(--green);
-      border: 1px solid rgba(5, 150, 105, 0.25); margin-bottom: 16px;
+    .hero {
+      padding: 64px 0 56px;
+      border-bottom: 1px solid var(--border);
     }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
-    .hero h1 { font-size: clamp(28px, 3.8vw, 40px); line-height: 1.2; margin: 0 0 16px; letter-spacing: -0.025em; font-weight: 800; }
-    .hero-bullets { list-style: none; padding: 0; margin: 0 0 24px; display: flex; flex-direction: column; gap: 8px; }
-    .hero-bullets li { font-size: 15px; color: var(--body); display: flex; gap: 8px; }
-    .hero-bullets strong { color: var(--text); }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--green);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      font-weight: 500;
+      margin: 0 0 16px;
+    }
+
+    .hero-lead {
+      font-size: 16.5px;
+      line-height: 1.65;
+      color: var(--body);
+      max-width: 58ch;
+      margin: 0 0 24px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .hero-links a {
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+
+    .hero-links a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
 
     .photo-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px; box-shadow: var(--shadow-lg);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 8px;
+      box-shadow: var(--shadow-sm);
     }
+
     .photo-card img {
-      width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      display: block;
     }
+
     .photo-caption {
-      margin-top: 12px; font-size: 13px; color: var(--muted); font-weight: 500;
-      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 8px 4px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .photo-caption strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        padding: 40px 0 40px;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .photo-wrap {
+        max-width: 300px;
+      }
     }
 
     /* Sections */
-    section.block { padding: 52px 0; border-bottom: 1px solid var(--border); }
-    .section-head { margin-bottom: 26px; }
-    .kicker { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; }
-    .section-head h2 { font-size: 28px; margin: 4px 0 8px; letter-spacing: -0.02em; font-weight: 800; }
-    .section-head p { margin: 0; color: var(--muted); font-size: 15px; max-width: 70ch; }
-
-    /* At a Glance 3 Cards */
-    .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-    .pillar-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 22px; box-shadow: var(--shadow);
+    section.block {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
     }
-    .pillar-badge {
-      display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px;
-      border-radius: 6px; background: var(--accent-bg); color: var(--accent); margin-bottom: 10px;
-    }
-    .pillar-card h3 { font-size: 17px; margin: 0 0 8px; font-weight: 700; }
-    .pillar-card p { font-size: 14px; color: var(--body); margin: 0; }
 
-    /* Filter Controls */
+    .section-head {
+      margin-bottom: 28px;
+    }
+
+    .kicker {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .section-head h2 {
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      font-weight: 500;
+      margin: 0 0 8px;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 68ch;
+    }
+
+    /* Capabilities */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 820px) {
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pillar-item {
+      border-top: 1px solid var(--border-strong);
+      padding-top: 16px;
+    }
+
+    .pillar-num {
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .pillar-item h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+
+    .pillar-item p {
+      font-size: 14px;
+      color: var(--body);
+      margin: 0;
+    }
+
+    /* Filter & Search Controls */
     .controls {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
     }
-    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tab-btn {
-      padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 600;
-      border: 1px solid var(--border); background: var(--surface); color: var(--body); cursor: pointer;
-      box-shadow: var(--shadow);
-    }
-    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
-    .search-input {
-      padding: 8px 13px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); font-size: 13.5px; min-width: 240px;
-    }
-    .search-input:focus { outline: none; border-color: var(--accent); }
 
-    /* Project Grid */
-    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-    @media (max-width: 900px) { .project-grid { grid-template-columns: 1fr; } }
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--body);
+      cursor: pointer;
+      transition: color 150ms var(--ease), background-color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent-bg);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .search-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      min-width: 220px;
+      transition: border-color 150ms var(--ease);
+    }
+
+    .search-input::placeholder {
+      color: var(--muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Project Groups */
+    .group-block + .group-block {
+      margin-top: 40px;
+    }
+
+    .group-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .group-label span.mono {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .featured-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+    }
 
     .project-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 22px; box-shadow: var(--shadow);
-      display: flex; flex-direction: column; justify-content: space-between;
-      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-    }
-    .project-card:hover { border-color: var(--accent); box-shadow: var(--shadow-lg); transform: translateY(-2px); }
-
-    /* Visual Preview Headers */
-    .proj-visual {
-      background: var(--surface-alt);
+      background-color: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 150ms var(--ease);
+    }
+
+    .project-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .project-card.featured {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 24px;
+      padding: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .project-card.featured {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 20px;
+      }
+    }
+
+    .featured-side {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .featured-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    /* Visual Preview Panels */
+    .proj-visual {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
       overflow: hidden;
     }
+
+    .project-card:not(.featured) .proj-visual {
+      margin-bottom: 16px;
+    }
+
     .vis-head {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 8px;
+      gap: 8px;
     }
+
     .vis-dot {
-      display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px;
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
     }
 
-    /* Mini Bar & Heatmap Visuals */
-    .mini-bars { display: flex; flex-direction: column; gap: 6px; }
-    .mini-bar-row { display: grid; grid-template-columns: 105px 1fr 48px; align-items: center; gap: 8px; font-size: 11px; }
-    .mini-track { height: 8px; border-radius: 99px; background: var(--border); overflow: hidden; }
-    .mini-fill { height: 100%; border-radius: 99px; }
+    .mini-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
 
-    .mini-heatmap { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+    .mini-bar-row {
+      display: grid;
+      grid-template-columns: 104px 1fr 52px;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .mini-track {
+      height: 6px;
+      border-radius: var(--radius-sm);
+      background-color: var(--border);
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      border-radius: var(--radius-sm);
+    }
+
+    .mini-heatmap {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+    }
+
     .hm-cell {
-      text-align: center; font-size: 10px; font-weight: 700; padding: 5px 2px; border-radius: 4px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 500;
+      padding: 4px 2px;
+      border-radius: var(--radius-sm);
       color: var(--text);
     }
 
     .terminal-preview {
-      background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 10px 12px;
-      font-size: 11px; line-height: 1.5; border: 1px solid #334155;
+      background-color: #0b0f14;
+      color: #d6dde6;
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 11px;
+      line-height: 1.55;
+      border: 1px solid rgba(238, 242, 246, 0.10);
+    }
+
+    .telemetry-tiles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .telemetry-tile {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      text-align: center;
+    }
+
+    .telemetry-tile .t-k {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .telemetry-tile .t-v {
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .fsm-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .fsm-node {
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
     }
 
     .proj-top {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 8px; margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
     }
+
     .proj-cat {
-      font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 6px;
-      background: var(--accent-bg); color: var(--accent);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
     }
-    .proj-year { font-size: 12.5px; color: var(--muted); font-weight: 600; }
-    .proj-title { font-size: 19px; font-weight: 700; margin: 0 0 8px; line-height: 1.3; }
-    .proj-summary { font-size: 14.5px; color: var(--body); margin: 0 0 16px; }
 
-    /* 3 Key Metrics Strip */
+    .proj-year {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .proj-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      line-height: 1.3;
+    }
+
+    .project-card.featured .proj-title {
+      font-size: 20px;
+    }
+
+    .proj-summary {
+      font-size: 14px;
+      color: var(--body);
+      margin: 0 0 16px;
+    }
+
+    /* Metrics Strip */
     .metrics-strip {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 10px; background: var(--surface-alt); border: 1px solid var(--border);
-      border-radius: 10px; padding: 12px; margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
     }
-    .metric-cell .m-val { font-size: 16px; font-weight: 800; color: var(--text); }
-    .metric-cell .m-lbl { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
 
-    /* Plain-English Story Bullets */
+    .project-card:not(.featured) .metrics-strip {
+      margin-bottom: 16px;
+    }
+
+    .metric-cell .m-val {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .metric-cell .m-lbl {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    /* Problem / Solution / Result */
     .story-list {
-      margin: 0 0 16px; padding: 0; list-style: none;
-      display: flex; flex-direction: column; gap: 7px; font-size: 13.5px;
-    }
-    .story-list li { display: flex; gap: 8px; align-items: baseline; }
-    .story-tag {
-      font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 2px 6px;
-      border-radius: 4px; background: var(--surface-alt); color: var(--text);
-      border: 1px solid var(--border); flex-shrink: 0;
+      margin: 0 0 16px;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
     }
 
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .story-list li {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .story-tag {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
     .tag {
-      font-size: 11.5px; font-weight: 500; padding: 3px 9px; border-radius: 6px;
-      background: var(--surface-alt); border: 1px solid var(--border); color: var(--muted);
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
     }
 
     .proj-actions {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-      padding-top: 14px; border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
     }
 
-    /* Expandable Technical Details */
-    details.case-study { margin-top: 14px; }
+    .internal-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    /* Expandable Case Details */
+    details.case-study {
+      margin-top: 12px;
+    }
+
     details.case-study summary {
-      cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent);
-      user-select: none; list-style: none; display: inline-flex; align-items: center; gap: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      user-select: none;
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    details.case-study summary::-webkit-details-marker { display: none; }
+
+    details.case-study summary::-webkit-details-marker {
+      display: none;
+    }
+
     .case-body {
-      margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);
-      font-size: 13.5px; color: var(--body);
-    }
-    .case-body h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; margin: 10px 0 6px; color: var(--text); }
-    pre.snippet {
-      background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
-      padding: 12px; font-size: 11.5px; overflow-x: auto; margin: 8px 0 0; color: var(--text);
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 13.5px;
+      color: var(--body);
     }
 
-    /* Experience */
-    .exp-list { display: flex; flex-direction: column; gap: 16px; }
-    .exp-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 20px 24px; box-shadow: var(--shadow);
-      display: grid; grid-template-columns: 230px 1fr; gap: 20px;
+    .case-body p {
+      margin: 0 0 8px;
     }
-    @media (max-width: 720px) { .exp-card { grid-template-columns: 1fr; gap: 8px; } }
-    .exp-when { font-size: 13px; color: var(--accent); font-weight: 700; }
-    .exp-where { font-size: 13.5px; color: var(--muted); margin-top: 2px; font-weight: 500; }
-    .exp-role { font-size: 17px; font-weight: 700; margin: 0 0 8px; }
-    .exp-bullets { margin: 0; padding-left: 18px; font-size: 14px; color: var(--body); }
-    .exp-bullets li { margin-bottom: 5px; }
 
-    /* Skills Visual Pills */
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    pre.code-block {
+      background-color: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      overflow-x: auto;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .empty-state {
+      display: none;
+      padding: 32px 20px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background-color: var(--surface);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Editorial Work Timeline */
+    .exp-timeline {
+      border-top: 1px solid var(--border);
+    }
+
+    .exp-row {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 720px) {
+      .exp-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 20px 0;
+      }
+    }
+
+    .exp-when {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .exp-where {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .exp-role {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+
+    .exp-bullets {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--body);
+    }
+
+    .exp-bullets li {
+      margin-bottom: 4px;
+    }
+
+    /* Skills Matrix */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
     .skill-box {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 20px; box-shadow: var(--shadow);
-    }
-    .skill-box h3 { font-size: 15.5px; margin: 0 0 12px; font-weight: 700; }
-    .pill-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
-    .skill-pill {
-      font-size: 12.5px; font-weight: 500; padding: 4px 10px; border-radius: 6px;
-      background: var(--surface-alt); border: 1px solid var(--border); color: var(--text);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
-    .card-box {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 22px; box-shadow: var(--shadow);
+    .skill-box h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 12px;
     }
-    footer { padding: 32px 0 48px; text-align: center; font-size: 13px; color: var(--muted); }
+
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .skill-pill {
+      font-size: 12.5px;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* Credentials & Methodology */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 16px 0;
+    }
+
+    .cred-subhead {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 8px;
+    }
+
+    .method-callout {
+      margin-top: 24px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .method-callout p {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--body);
+      max-width: 68ch;
+    }
+
+    /* Contact & Footer */
+    .contact-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    footer {
+      padding: 32px 0 48px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
 
   <!-- Navigation -->
   <header class="site-header">
-    <div class="wrap nav-inner">
-      <a href="#top" class="brand">
-        <span class="brand-mark">D</span>
-        <span>Daffa Ahmadhan K.</span>
-      </a>
+    <div class="wrap">
+      <div class="nav-inner">
+        <a href="#top" class="brand">
+          <span class="brand-mark">D</span>
+          <span>Daffa Ahmadhan K.</span>
+        </a>
 
-      <nav class="nav-links">
-        <a href="#overview">Overview</a>
-        <a href="#projects">Projects (10)</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#research">Education &amp; Papers</a>
-        <a href="#documentation">Docs</a>
-        <a href="#contact">Contact</a>
-      </nav>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#projects">Selected work</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#research">Credentials</a>
+          <a href="#contact">Contact</a>
+        </nav>
 
-      <div class="nav-actions">
-        <div class="dropdown" id="cvDropdown">
-          <button class="btn btn-primary" type="button" onclick="toggleDropdown()">Download CV &#9662;</button>
-          <div class="dropdown-menu">
-            <a href="CV_Daffa_Master_EN.pdf" download>Master CV (English PDF)</a>
-            <a href="CV_Daffa_Master_ID.pdf" download>Master CV (Indonesian PDF)</a>
+        <div class="nav-actions">
+          <div class="dropdown" id="cvDropdown">
+            <button class="btn btn-primary" type="button" onclick="toggleDropdown()" aria-expanded="false" id="cvDropdownBtn">
+              Download CV
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="dropdown-menu">
+              <a href="CV_Daffa_Master_EN.pdf" download>Master CV (English PDF)</a>
+              <a href="CV_Daffa_Master_ID.pdf" download>Master CV (Indonesian PDF)</a>
+            </div>
           </div>
+
+          <button class="btn btn-quiet" id="themeToggle" type="button" aria-label="Toggle color theme">Dark mode</button>
+
+          <button class="btn btn-quiet menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMobileNav()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
+          </button>
         </div>
-        <a class="btn" href="https://github.com/DaffaAhmdhan" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <button class="btn" id="themeToggle" type="button" aria-label="Switch Theme">Dark Mode</button>
       </div>
+
+      <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+        <div class="mobile-nav-list">
+          <a href="#projects" onclick="closeMobileNav()">Selected work</a>
+          <a href="#experience" onclick="closeMobileNav()">Experience</a>
+          <a href="#skills" onclick="closeMobileNav()">Skills</a>
+          <a href="#research" onclick="closeMobileNav()">Credentials</a>
+          <a href="#contact" onclick="closeMobileNav()">Contact</a>
+          <a href="CV_Daffa_Master_EN.pdf" download onclick="closeMobileNav()">Download CV (English PDF)</a>
+          <a href="CV_Daffa_Master_ID.pdf" download onclick="closeMobileNav()">Download CV (Indonesian PDF)</a>
+        </div>
+      </nav>
     </div>
   </header>
 
@@ -370,651 +1070,696 @@
     <section class="hero">
       <div class="hero-grid">
         <div>
-          <div class="status-pill">
-            <span class="dot"></span>
-            <span>Available for Data Analyst, BI &amp; Systems Engineering roles</span>
+          <div class="status-line">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Available for Data Analytics, IT Operations, and IoT Systems · Depok &amp; Jakarta</span>
           </div>
 
-          <h1>Hi, I'm Daffa Ahmadhan Khusumah — I turn operational data into clear decisions and build reliable IT &amp; IoT systems.</h1>
+          <h1>Data analytics, hospital IT automation, and IoT telemetry systems</h1>
 
-          <ul class="hero-bullets">
-            <li><span>&bull;</span><span><strong>Education:</strong> B.Eng. in Computer Engineering, Telkom University (GPA 3.68 / 4.00, Cum Laude).</span></li>
-            <li><span>&bull;</span><span><strong>Current Role:</strong> IT Support &amp; Automation at <strong>RS Fatmawati Hospital</strong> (Jakarta) — supporting 24/7 clinical systems and building server-room IoT monitoring.</span></li>
-            <li><span>&bull;</span><span><strong>Data Analytics Focus:</strong> Using <strong>SQL, BigQuery, Python, and interactive dashboards</strong> to diagnose hospital queues, SLA bottlenecks, customer retention, and energy anomalies.</span></li>
-          </ul>
+          <p class="hero-lead">
+            Daffa Ahmadhan Khusumah — B.Eng. in Computer Engineering (Telkom University, GPA 3.68, Cum Laude), currently supporting 24/7 clinical systems and server-room IoT monitoring at RS Fatmawati Hospital. Focused on SQL/Python operational BI, automated workstation provisioning, and cloud-connected embedded sensors.
+          </p>
 
-          <div style="display:flex; flex-wrap:wrap; gap:10px;">
-            <a href="#projects" class="btn btn-primary">Explore 10 Projects</a>
-            <a href="dashboards/hospital-ops-dashboard.html" target="_blank" rel="noopener noreferrer" class="btn">Hospital Ops Dashboard &nearr;</a>
-            <a href="https://www.linkedin.com/in/daffa-ahmadhan-khusumah" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn &nearr;</a>
-            <a href="mailto:daffaahmadhan@gmail.com" class="btn">Email Me</a>
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn btn-primary btn-hero">Explore selected work</a>
+            <a href="CV_Daffa_Master_EN.pdf" download class="btn btn-hero">Download CV (EN)</a>
+          </div>
+
+          <div class="hero-links">
+            <a href="dashboards/hospital-ops-dashboard.html" target="_blank" rel="noopener noreferrer">Hospital Ops Dashboard &nearr;</a>
+            <a href="https://www.linkedin.com/in/daffa-ahmadhan-khusumah" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+            <a href="https://github.com/DaffaAhmdhan" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+            <a href="mailto:daffaahmadhan@gmail.com">daffaahmadhan@gmail.com</a>
           </div>
         </div>
 
-        <div>
+        <div class="photo-wrap">
           <div class="photo-card">
-            <img src="photo.jpg" alt="Daffa Ahmadhan Khusumah" />
+            <img src="photo.jpg" alt="Portrait of Daffa Ahmadhan Khusumah" />
             <div class="photo-caption">
-              <span><strong>Daffa Ahmadhan K.</strong></span>
-              <span>Depok &bull; Jakarta &bull; Bandung</span>
+              <strong>Daffa Ahmadhan Khusumah</strong>
+              <span>RS Fatmawati &middot; Telkom Univ</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- At a Glance: 3 Core Pillars -->
+    <!-- Core Capabilities -->
     <section id="overview" class="block">
       <div class="section-head">
-        <div class="kicker">At a Glance</div>
-        <h2>What I Bring to a Team</h2>
-        <p>A quick summary of how my data analytics, IT operations, and hardware engineering backgrounds connect.</p>
+        <div class="kicker">Core capabilities</div>
+        <h2>Operational analytics, system reliability, and hardware telemetry</h2>
+        <p>Three connected engineering disciplines applied across clinical, telecommunications, and research environments.</p>
       </div>
       <div class="pillars">
-        <div class="pillar-card">
-          <span class="pillar-badge">01 &bull; Data Analytics &amp; BI</span>
-          <h3>From Raw Logs to Clear Answers</h3>
-          <p>I clean messy CSV and database records using SQL and Python, model star schemas, run cohort/RFM and Pareto analyses, and build interactive dashboards &amp; What-If simulators that show <em>what</em> to fix next.</p>
+        <div class="pillar-item">
+          <div class="pillar-num mono">01</div>
+          <h3>Data Analytics &amp; BI</h3>
+          <p>Model raw operational logs in SQLite and PostgreSQL, build star schemas, run Pareto 80/20 and RFM cohort queries in Python, and ship interactive What-If decision dashboards.</p>
         </div>
-        <div class="pillar-card">
-          <span class="pillar-badge">02 &bull; IT Support &amp; Automation</span>
-          <h3>Eliminating Repetitive Manual Work</h3>
-          <p>In hospital and village government settings, I reduced system downtime (40%–95%) and cut workstation setup from ~90 minutes to under 15 minutes using unattended Batch/PowerShell scripts and Telegram alert bots.</p>
+        <div class="pillar-item">
+          <div class="pillar-num mono">02</div>
+          <h3>IT Operations &amp; Automation</h3>
+          <p>Cut system downtime (40%–95%) and workstation provisioning from ~90 minutes to under 15 minutes using unattended Batch/PowerShell scripts and Telegram alert bots.</p>
         </div>
-        <div class="pillar-card">
-          <span class="pillar-badge">03 &bull; IoT &amp; Applied Research</span>
-          <h3>Hardware Telemetry &amp; Signal AI</h3>
-          <p>I wire physical sensors (ESP8266, SHT31, MLX90614) to cloud SQL databases for 24/7 monitoring, and co-authored 2 peer-reviewed papers on IoT health screening (SINTA 5) and FMCW radar deep learning.</p>
+        <div class="pillar-item">
+          <div class="pillar-num mono">03</div>
+          <h3>IoT &amp; Applied Research</h3>
+          <p>Integrate ESP8266, SHT31, MLX90614, and RFID hardware with cloud SQL retention pipelines, alongside 2 peer-reviewed publications on IoT screening and FMCW radar AI.</p>
         </div>
       </div>
     </section>
 
-    <!-- Projects & Visual Showcase -->
+    <!-- Selected Work -->
     <section id="projects" class="block">
       <div class="section-head">
-        <div class="kicker">Portfolio Projects</div>
-        <h2>10 Projects — Interactive Previews, Problem &amp; Results</h2>
+        <div class="kicker">Selected work</div>
+        <h2>Ten engineering &amp; analytics case studies</h2>
         <p>
-          Every card opens with a visual preview of the data or system output, a plain-English <strong>Problem &rarr; Solution &rarr; Result</strong> breakdown, and an expandable technical drawer for SQL/Python details.
+          Flagship case studies highlight measurable hospital and infrastructure outcomes, followed by specialized analytics dashboards and peer-reviewed research.
         </p>
       </div>
 
       <div class="controls">
         <div class="filter-tabs" id="filterTabs">
-          <button class="tab-btn active" onclick="filterProjects('all', this)">All Projects (10)</button>
-          <button class="tab-btn" onclick="filterProjects('data', this)">Data Analytics &amp; BI (6)</button>
-          <button class="tab-btn" onclick="filterProjects('iot', this)">IoT &amp; Hardware (2)</button>
-          <button class="tab-btn" onclick="filterProjects('it', this)">IT Automation (1)</button>
-          <button class="tab-btn" onclick="filterProjects('research', this)">AI Research (1)</button>
+          <button class="tab-btn active" type="button" onclick="filterProjects('all', this)">All (10)</button>
+          <button class="tab-btn" type="button" onclick="filterProjects('data', this)">Data Analytics &amp; BI (6)</button>
+          <button class="tab-btn" type="button" onclick="filterProjects('iot', this)">IoT &amp; Hardware (2)</button>
+          <button class="tab-btn" type="button" onclick="filterProjects('it', this)">IT Automation (1)</button>
+          <button class="tab-btn" type="button" onclick="filterProjects('research', this)">AI Research (1)</button>
         </div>
-        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <input type="text" id="projectSearch" class="search-input" placeholder="Search (e.g. BPJS, SQL, RFM, IoT)..." oninput="applySearch()" />
-          <button class="btn" type="button" onclick="toggleAllDetails()">Expand / Collapse All</button>
+        <div class="search-group">
+          <input type="text" id="projectSearch" class="search-input" placeholder="Search projects" aria-label="Search projects" oninput="applySearch()" />
+          <button class="btn" type="button" onclick="toggleAllDetails()">Expand / collapse technical notes</button>
         </div>
       </div>
 
-      <div class="project-grid" id="projectsGrid">
+      <!-- Featured Group -->
+      <div class="group-block" id="featuredGroup">
+        <h3 class="group-label">
+          <span>Featured case studies</span>
+          <span class="mono" id="featuredCount">3 projects</span>
+        </h3>
 
-        <!-- PROJECT 01 -->
-        <article class="project-card" data-category="data">
-          <div>
-            <div class="proj-visual">
-              <div class="vis-head mono">
-                <span><span class="vis-dot" style="background:var(--accent);"></span>60-MIN OUTPATIENT SLA &amp; BIOMETRIC SPEED</span>
-                <span>8,400 VISITS</span>
+        <div class="featured-list">
+
+          <!-- PROJECT 01 (Featured) -->
+          <article class="project-card featured" data-category="data" data-group="featured">
+            <div class="featured-side">
+              <div class="proj-visual">
+                <div class="vis-head mono">
+                  <span><span class="vis-dot" style="background:var(--accent);"></span>60-min outpatient SLA &amp; biometric speed</span>
+                  <span>8,400 visits</span>
+                </div>
+                <div class="mini-bars">
+                  <div class="mini-bar-row"><span class="mono">Cardiology</span><div class="mini-track"><div class="mini-fill" style="width:87%; background:var(--red);"></div></div><span class="mono" style="color:var(--red);">78.6m</span></div>
+                  <div class="mini-bar-row"><span class="mono">Internal Med</span><div class="mini-track"><div class="mini-fill" style="width:83%; background:var(--red);"></div></div><span class="mono" style="color:var(--red);">75.3m</span></div>
+                  <div class="mini-bar-row"><span class="mono">Biometric Avg</span><div class="mini-track"><div class="mini-fill" style="width:51%; background:var(--green);"></div></div><span class="mono" style="color:var(--green);">46.3m</span></div>
+                </div>
               </div>
-              <div class="mini-bars">
-                <div class="mini-bar-row"><span class="mono">Cardiology</span><div class="mini-track"><div class="mini-fill" style="width:87%; background:var(--red);"></div></div><span class="mono" style="color:var(--red); font-weight:700;">78.6m</span></div>
-                <div class="mini-bar-row"><span class="mono">Internal Med</span><div class="mini-track"><div class="mini-fill" style="width:83%; background:var(--red);"></div></div><span class="mono" style="color:var(--red); font-weight:700;">75.3m</span></div>
-                <div class="mini-bar-row"><span class="mono">Biometric Avg</span><div class="mini-track"><div class="mini-fill" style="width:51%; background:var(--green);"></div></div><span class="mono" style="color:var(--green); font-weight:700;">46.3m</span></div>
+              <div class="metrics-strip">
+                <div class="metric-cell"><div class="m-val mono" style="color:var(--green);">-25.7m</div><div class="m-lbl">Biometric speed</div></div>
+                <div class="metric-cell"><div class="m-val mono">81.87%</div><div class="m-lbl">First-pass clear</div></div>
+                <div class="metric-cell"><div class="m-val mono" style="color:var(--red);">Rp 1.10B</div><div class="m-lbl">796 in revision</div></div>
               </div>
             </div>
-            <div class="proj-top">
-              <span class="proj-cat">Data Analyst &bull; Healthcare &amp; BPJS BI</span>
-              <span class="proj-year mono">2026</span>
-            </div>
-            <h3 class="proj-title">01. Hospital Clinical Queue, Biometric Check-In &amp; BPJS E-Klaim Analytics</h3>
-            <p class="proj-summary">
-              Analyzed 8,400 outpatient &amp; emergency visits (Rp 11.28B billing) across 6 hospital departments to pinpoint morning polyclinic congestion and stalled BPJS INA-CBG claims.
-            </p>
-            <div class="metrics-strip">
-              <div class="metric-cell"><div class="m-val mono" style="color:var(--green);">-25.7m</div><div class="m-lbl">Biometric Check-In Speed</div></div>
-              <div class="metric-cell"><div class="m-val mono">81.87%</div><div class="m-lbl">BPJS First-Pass Clear</div></div>
-              <div class="metric-cell"><div class="m-val mono" style="color:var(--red);">Rp 1.10B</div><div class="m-lbl">796 Claims in Revision</div></div>
-            </div>
-            <ul class="story-list">
-              <li><span class="story-tag">Problem</span><span>59.7% of patients arrive 07:00–10:00 AM, pushing Cardiology &amp; Internal Med past 60m SLA.</span></li>
-              <li><span class="story-tag">Solution</span><span>Modeled 8,400 visits in SQLite, compared check-in flows, and built a What-If Queue Simulator.</span></li>
-              <li><span class="story-tag">Result</span><span>Proved Biometric Kiosks lift &le;60m SLA from 26.06% to 73.30% and exposed Rp 1.10B stalled claims.</span></li>
-            </ul>
-            <div class="tags">
-              <span class="tag">SQL / SQLite</span><span class="tag">SIMRS &amp; INA-CBG</span><span class="tag">What-If Simulator</span><span class="tag">Python</span>
-            </div>
-          </div>
-          <div>
-            <div class="proj-actions">
-              <a class="btn btn-primary" href="dashboards/hospital-ops-dashboard.html" target="_blank" rel="noopener noreferrer">Open Dashboard &nearr;</a>
-              <a class="btn" href="https://github.com/DaffaAhmdhan/hospital-clinical-ops-analytics" target="_blank" rel="noopener noreferrer">GitHub Repo &nearr;</a>
-            </div>
-            <details class="case-study">
-              <summary>+ Show Technical Architecture, What-If Model &amp; SQL Query</summary>
-              <div class="case-body">
-                <p><strong>Interactive Simulator:</strong> Adjusts Biometric Kiosk adoption (0–85%) and morning triage capacity (+0–30%) to project real-time outpatient SLA gains.</p>
-                <pre class="mono">SELECT check_in_method, COUNT(*) AS visits, ROUND(AVG(wait_time_mins), 2) AS avg_wait_mins,
+
+            <div class="featured-main">
+              <div>
+                <div class="proj-top">
+                  <span class="proj-cat">Data Analyst &middot; Healthcare &amp; BPJS BI</span>
+                  <span class="proj-year mono">2026</span>
+                </div>
+                <h3 class="proj-title">01. Hospital Clinical Queue, Biometric Check-In &amp; BPJS E-Klaim Analytics</h3>
+                <p class="proj-summary">
+                  Analyzed 8,400 outpatient and emergency visits (Rp 11.28B billing) across 6 hospital departments to pinpoint morning polyclinic congestion and stalled BPJS INA-CBG claims.
+                </p>
+                <ul class="story-list">
+                  <li><span class="story-tag">Problem</span><span>59.7% of patients arrive 07:00–10:00 AM, pushing Cardiology &amp; Internal Med past the 60m SLA.</span></li>
+                  <li><span class="story-tag">Solution</span><span>Modeled 8,400 visits in SQLite, compared check-in flows, and built a What-If Queue Simulator.</span></li>
+                  <li><span class="story-tag">Result</span><span>Proved Biometric Kiosks lift &le;60m SLA from 26.06% to 73.30% and exposed Rp 1.10B stalled claims.</span></li>
+                </ul>
+                <div class="tags">
+                  <span class="tag">SQL / SQLite</span><span class="tag">SIMRS &amp; INA-CBG</span><span class="tag">What-If Simulator</span><span class="tag">Python</span>
+                </div>
+              </div>
+              <div>
+                <div class="proj-actions">
+                  <a class="btn btn-primary" href="dashboards/hospital-ops-dashboard.html" target="_blank" rel="noopener noreferrer">Open dashboard &nearr;</a>
+                  <a class="btn" href="https://github.com/DaffaAhmdhan/hospital-clinical-ops-analytics" target="_blank" rel="noopener noreferrer">GitHub repo &nearr;</a>
+                </div>
+                <details class="case-study">
+                  <summary>+ Technical architecture, What-If model &amp; SQL</summary>
+                  <div class="case-body">
+                    <p>Adjusts Biometric Kiosk adoption (0–85%) and morning triage capacity (+0–30%) to project real-time outpatient SLA gains.</p>
+                    <pre class="code-block mono">SELECT check_in_method, COUNT(*) AS visits, ROUND(AVG(wait_time_mins), 2) AS avg_wait_mins,
        ROUND(100.0 * SUM(CASE WHEN wait_time_mins &lt;= 60 THEN 1 ELSE 0 END) / COUNT(*), 2) AS sla_60m_pct
 FROM patient_visits GROUP BY check_in_method;</pre>
+                  </div>
+                </details>
               </div>
-            </details>
-          </div>
-        </article>
+            </div>
+          </article>
 
-        <!-- PROJECT 02 -->
-        <article class="project-card" data-category="data">
-          <div>
-            <div class="proj-visual">
-              <div class="vis-head mono">
-                <span><span class="vis-dot" style="background:var(--red);"></span>PARETO BREACH CONCENTRATION</span>
-                <span>5 CAUSES = 80.87%</span>
+          <!-- PROJECT 05 (Featured) -->
+          <article class="project-card featured" data-category="iot" data-group="featured">
+            <div class="featured-side">
+              <div class="proj-visual">
+                <div class="vis-head mono">
+                  <span><span class="vis-dot" style="background:var(--green);"></span>Server room telemetry &middot; RS Fatmawati</span>
+                  <span>Online</span>
+                </div>
+                <div class="telemetry-tiles">
+                  <div class="telemetry-tile">
+                    <div class="t-k mono">SHT31 Temp</div>
+                    <div class="t-v mono" style="color:var(--green);">20.8&deg;C</div>
+                  </div>
+                  <div class="telemetry-tile">
+                    <div class="t-k mono">Humidity</div>
+                    <div class="t-v mono" style="color:var(--accent);">48.2%</div>
+                  </div>
+                  <div class="telemetry-tile">
+                    <div class="t-k mono">Bot ticket</div>
+                    <div class="t-v mono" style="color:var(--text);">#TCK OK</div>
+                  </div>
+                </div>
               </div>
-              <svg viewBox="0 0 320 62" width="100%" height="62" aria-label="Pareto SLA chart preview">
-                <rect x="8" y="14" width="38" height="42" rx="3" fill="#2563eb" opacity="0.85"></rect>
-                <rect x="54" y="22" width="38" height="34" rx="3" fill="#2563eb" opacity="0.7"></rect>
-                <rect x="100" y="28" width="38" height="28" rx="3" fill="#2563eb" opacity="0.55"></rect>
-                <rect x="146" y="31" width="38" height="25" rx="3" fill="#2563eb" opacity="0.45"></rect>
-                <rect x="192" y="38" width="38" height="18" rx="3" fill="#2563eb" opacity="0.35"></rect>
-                <rect x="238" y="40" width="38" height="16" rx="3" fill="#64748b" opacity="0.35"></rect>
-                <polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="27,44 73,33 119,24 165,17 211,12 257,8 302,6" />
-                <circle cx="211" cy="12" r="3.5" fill="#dc2626" />
-              </svg>
+              <div class="metrics-strip">
+                <div class="metric-cell"><div class="m-val mono">24/7</div><div class="m-lbl">Live telemetry</div></div>
+                <div class="metric-cell"><div class="m-val mono">30 yr</div><div class="m-lbl">SQL daily rollup</div></div>
+                <div class="metric-cell"><div class="m-val mono">#TCK Bot</div><div class="m-lbl">Photo-verified close</div></div>
+              </div>
             </div>
-            <div class="proj-top">
-              <span class="proj-cat">Data Analyst &bull; Operational BI</span>
-              <span class="proj-year mono">2026</span>
+
+            <div class="featured-main">
+              <div>
+                <div class="proj-top">
+                  <span class="proj-cat">IoT &amp; Production Ops &middot; RS Fatmawati</span>
+                  <span class="proj-year mono">2026</span>
+                </div>
+                <h3 class="proj-title">05. Hospital Server Room IoT Monitor &amp; Telegram Bot (#TCK)</h3>
+                <p class="proj-summary">
+                  Hardware-to-cloud monitoring built for RS Fatmawati's server room, tracking temperature and humidity 24/7 while dispatching photo-verified Telegram incident tickets.
+                </p>
+                <ul class="story-list">
+                  <li><span class="story-tag">Problem</span><span>AC faults risked clinical downtime if no one manually checked the server room thermometer.</span></li>
+                  <li><span class="story-tag">Solution</span><span>Wired ESP8266 + SHT31 to Next.js &amp; Supabase SQL with a two-way Telegram incident bot.</span></li>
+                  <li><span class="story-tag">Result</span><span>Real-time alerts where tickets stay open until technicians reply with on-site photo proof.</span></li>
+                </ul>
+                <div class="tags">
+                  <span class="tag">ESP8266</span><span class="tag">SHT31</span><span class="tag">Next.js</span><span class="tag">Supabase SQL</span><span class="tag">Telegram API</span>
+                </div>
+              </div>
+              <div>
+                <div class="proj-actions">
+                  <a class="btn btn-primary" href="https://nextjs-app-ten-blue.vercel.app" target="_blank" rel="noopener noreferrer">Open live app &nearr;</a>
+                  <a class="btn" href="https://github.com/DaffaAhmdhan/pemantauan-suhu-esp8266" target="_blank" rel="noopener noreferrer">GitHub repo &nearr;</a>
+                </div>
+                <details class="case-study">
+                  <summary>+ 30-year SQL retention architecture</summary>
+                  <div class="case-body">
+                    <p>Daily cron rolls up minute-level readings into compact daily min/avg/max rows before pruning old raw rows to stay within free-tier storage for 30 years.</p>
+                    <pre class="code-block mono">INSERT INTO daily_telemetry_summary (log_date, min_t, avg_t, max_t)
+SELECT DATE(created_at), MIN(temp), AVG(temp), MAX(temp)
+FROM raw_sensor_logs WHERE created_at &lt; NOW() - INTERVAL '7 days'
+GROUP BY DATE(created_at);</pre>
+                  </div>
+                </details>
+              </div>
             </div>
-            <h3 class="proj-title">02. Telecom &amp; IT Service SLA Incident Analytics</h3>
-            <p class="proj-summary">
-              Analyzed 5,000 IT and network support tickets over 12 months to uncover why 1 in 5 tickets missed SLA deadlines and which regions slowed teams down.
-            </p>
-            <div class="metrics-strip">
-              <div class="metric-cell"><div class="m-val mono">79.3%</div><div class="m-lbl">SLA Compliance</div></div>
-              <div class="metric-cell"><div class="m-val mono">16.41h</div><div class="m-lbl">Avg MTTR</div></div>
-              <div class="metric-cell"><div class="m-val mono">80.87%</div><div class="m-lbl">Top 5 Root Causes</div></div>
+          </article>
+
+          <!-- PROJECT 06 (Featured) -->
+          <article class="project-card featured" data-category="it" data-group="featured">
+            <div class="featured-side">
+              <div class="proj-visual">
+                <div class="vis-head mono">
+                  <span><span class="vis-dot" style="background:var(--green);"></span>Unattended provisioning console</span>
+                  <span>&lt; 15 min</span>
+                </div>
+                <div class="terminal-preview mono">
+                  <div>&gt; setup-komputer-baru.bat --unattended</div>
+                  <div style="color:#4cc38a;">[OK] MicroDicom + RadiAnt DICOM installed (/S)</div>
+                  <div style="color:#4cc38a;">[OK] BPJS Fingerprint SDK + Radmin silent MSI</div>
+                  <div style="color:#2dd4bf;">[DONE] Clinical workstation ready (14m 12s)</div>
+                </div>
+              </div>
+              <div class="metrics-strip">
+                <div class="metric-cell"><div class="m-val mono">&lt; 15m</div><div class="m-lbl">Down from ~90m</div></div>
+                <div class="metric-cell"><div class="m-val mono">Silent MSI</div><div class="m-lbl">Zero-touch installs</div></div>
+                <div class="metric-cell"><div class="m-val mono">DICOM/BPJS</div><div class="m-lbl">Clinical compliant</div></div>
+              </div>
             </div>
-            <ul class="story-list">
-              <li><span class="story-tag">Problem</span><span>SLA compliance sat at 79.3% (below 90% target) across 5 West Java/Jabodetabek cities.</span></li>
-              <li><span class="story-tag">Solution</span><span>Built a SQLite star schema, SQL Pareto 80/20 &amp; MoM window queries, and Chart.js dashboard.</span></li>
-              <li><span class="story-tag">Result</span><span>Isolated Sukabumi dispatch lag (74.17% SLA) and Fiber/Power cuts (41.35% of breaches).</span></li>
-            </ul>
-            <div class="tags">
-              <span class="tag">SQL / SQLite</span><span class="tag">Star Schema</span><span class="tag">Python</span><span class="tag">Pareto 80/20</span>
+
+            <div class="featured-main">
+              <div>
+                <div class="proj-top">
+                  <span class="proj-cat">IT Operations &middot; Windows Automation</span>
+                  <span class="proj-year mono">2025 – 2026</span>
+                </div>
+                <h3 class="proj-title">06. Automated Hospital PC Deployment Suite (setup-komputer-baru.bat)</h3>
+                <p class="proj-summary">
+                  Zero-touch Windows provisioning suite built for RS Fatmawati to convert a fresh PC into a compliant hospital clinical workstation without manual configuration.
+                </p>
+                <ul class="story-list">
+                  <li><span class="story-tag">Problem</span><span>Manual clinical PC setup took ~90m and led to missing DICOM codecs or BPJS biometric drivers.</span></li>
+                  <li><span class="story-tag">Solution</span><span>Built Batch &amp; PowerShell scripts for silent installation of MicroDicom, BPJS SDKs, Radmin, and Office.</span></li>
+                  <li><span class="story-tag">Result</span><span>Cut deployment time by &gt;80% with consistent configuration across hospital units.</span></li>
+                </ul>
+                <div class="tags">
+                  <span class="tag">Windows Batch</span><span class="tag">PowerShell</span><span class="tag">Silent MSI/EXE</span><span class="tag">DICOM / BPJS</span>
+                </div>
+              </div>
+              <div>
+                <div class="proj-actions">
+                  <span class="internal-note">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    Active internal hospital tool
+                  </span>
+                </div>
+                <details class="case-study">
+                  <summary>+ Unattended script pattern</summary>
+                  <div class="case-body">
+                    <pre class="code-block mono">@echo off
+start /wait "" "%~dp0pkg\MicroDicom-setup.exe" /S
+msiexec /i "%~dp0pkg\bpjs-fingerprint.msi" /qn /norestart
+powercfg -change -standby-timeout-ac 0</pre>
+                  </div>
+                </details>
+              </div>
             </div>
-          </div>
-          <div>
-            <div class="proj-actions">
-              <a class="btn btn-primary" href="dashboards/telecom-sla-dashboard.html" target="_blank" rel="noopener noreferrer">Open Dashboard &nearr;</a>
-              <a class="btn" href="https://github.com/DaffaAhmdhan/telecom-it-sla-analytics" target="_blank" rel="noopener noreferrer">GitHub Repo &nearr;</a>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Archive / Additional Group -->
+      <div class="group-block" id="archiveGroup">
+        <h3 class="group-label">
+          <span>Additional projects &amp; research</span>
+          <span class="mono" id="archiveCount">7 projects</span>
+        </h3>
+
+        <div class="project-grid" id="projectsGrid">
+
+          <!-- PROJECT 02 -->
+          <article class="project-card" data-category="data" data-group="archive">
+            <div>
+              <div class="proj-visual">
+                <div class="vis-head mono">
+                  <span><span class="vis-dot" style="background:var(--red);"></span>Pareto breach concentration</span>
+                  <span>5 causes = 80.87%</span>
+                </div>
+                <svg viewBox="0 0 320 62" width="100%" height="62" aria-label="Pareto SLA chart preview">
+                  <rect x="8" y="14" width="38" height="42" rx="3" fill="var(--accent)" opacity="0.85"></rect>
+                  <rect x="54" y="22" width="38" height="34" rx="3" fill="var(--accent)" opacity="0.7"></rect>
+                  <rect x="100" y="28" width="38" height="28" rx="3" fill="var(--accent)" opacity="0.55"></rect>
+                  <rect x="146" y="31" width="38" height="25" rx="3" fill="var(--accent)" opacity="0.45"></rect>
+                  <rect x="192" y="38" width="38" height="18" rx="3" fill="var(--accent)" opacity="0.35"></rect>
+                  <rect x="238" y="40" width="38" height="16" rx="3" fill="var(--muted)" opacity="0.35"></rect>
+                  <polyline fill="none" stroke="var(--red)" stroke-width="2" points="27,44 73,33 119,24 165,17 211,12 257,8 302,6" />
+                  <circle cx="211" cy="12" r="3.5" fill="var(--red)" />
+                </svg>
+              </div>
+              <div class="proj-top">
+                <span class="proj-cat">Data Analyst &middot; Operational BI</span>
+                <span class="proj-year mono">2026</span>
+              </div>
+              <h3 class="proj-title">02. Telecom &amp; IT Service SLA Incident Analytics</h3>
+              <p class="proj-summary">
+                Analyzed 5,000 IT and network support tickets over 12 months to uncover why 1 in 5 tickets missed SLA deadlines and which regions slowed dispatch.
+              </p>
+              <div class="metrics-strip">
+                <div class="metric-cell"><div class="m-val mono">79.3%</div><div class="m-lbl">SLA compliance</div></div>
+                <div class="metric-cell"><div class="m-val mono">16.41h</div><div class="m-lbl">Avg MTTR</div></div>
+                <div class="metric-cell"><div class="m-val mono">80.87%</div><div class="m-lbl">Top 5 causes</div></div>
+              </div>
+              <ul class="story-list">
+                <li><span class="story-tag">Problem</span><span>SLA compliance sat at 79.3% (below 90% target) across 5 West Java/Jabodetabek cities.</span></li>
+                <li><span class="story-tag">Solution</span><span>Built a SQLite star schema, SQL Pareto 80/20 &amp; MoM window queries, and Chart.js dashboard.</span></li>
+                <li><span class="story-tag">Result</span><span>Isolated Sukabumi dispatch lag (74.17% SLA) and Fiber/Power cuts (41.35% of breaches).</span></li>
+              </ul>
+              <div class="tags">
+                <span class="tag">SQL / SQLite</span><span class="tag">Star Schema</span><span class="tag">Python</span><span class="tag">Pareto 80/20</span>
+              </div>
             </div>
-            <details class="case-study">
-              <summary>+ Show Technical Architecture &amp; SQL Query</summary>
-              <div class="case-body">
-                <p><strong>Key Insight:</strong> P2 - High tickets breached SLA more often (77.13%, 292 breaches) than P1 - Critical (83.87%) because teams triage P1 fast while P2 queues cross their 8-hour window.</p>
-                <pre class="mono">WITH breach_counts AS (
+            <div>
+              <div class="proj-actions">
+                <a class="btn btn-primary" href="dashboards/telecom-sla-dashboard.html" target="_blank" rel="noopener noreferrer">Open dashboard &nearr;</a>
+                <a class="btn" href="https://github.com/DaffaAhmdhan/telecom-it-sla-analytics" target="_blank" rel="noopener noreferrer">GitHub repo &nearr;</a>
+              </div>
+              <details class="case-study">
+                <summary>+ Technical architecture &amp; SQL</summary>
+                <div class="case-body">
+                  <p>P2 - High tickets breached SLA more often (77.13%, 292 breaches) than P1 - Critical (83.87%) because teams triage P1 fast while P2 queues cross their 8-hour window.</p>
+                  <pre class="code-block mono">WITH breach_counts AS (
     SELECT root_cause, COUNT(*) AS breach_count FROM fact_tickets WHERE sla_met = 0 GROUP BY root_cause
 ), total_breaches AS (SELECT SUM(breach_count) AS total FROM breach_counts)
 SELECT b.root_cause, ROUND(100.0 * SUM(b.breach_count) OVER (ORDER BY b.breach_count DESC) / t.total, 2) AS cum_pct
 FROM breach_counts b CROSS JOIN total_breaches t;</pre>
-              </div>
-            </details>
-          </div>
-        </article>
+                </div>
+              </details>
+            </div>
+          </article>
 
-        <!-- PROJECT 03 -->
-        <article class="project-card" data-category="data">
-          <div>
-            <div class="proj-visual">
-              <div class="vis-head mono">
-                <span><span class="vis-dot" style="background:var(--accent);"></span>COHORT RETENTION HEATMAP (M0–M5)</span>
-                <span>RP 4.18B GMV</span>
+          <!-- PROJECT 03 -->
+          <article class="project-card" data-category="data" data-group="archive">
+            <div>
+              <div class="proj-visual">
+                <div class="vis-head mono">
+                  <span><span class="vis-dot" style="background:var(--accent);"></span>Cohort retention heatmap (M0–M5)</span>
+                  <span>Rp 4.18B GMV</span>
+                </div>
+                <div class="mini-heatmap mono">
+                  <div class="hm-cell" style="background:rgba(var(--accent-rgb), 0.42);">100%</div>
+                  <div class="hm-cell" style="background:rgba(var(--accent-rgb), 0.16);">33.3%</div>
+                  <div class="hm-cell" style="background:rgba(var(--accent-rgb), 0.22);">44.1%</div>
+                  <div class="hm-cell" style="background:rgba(var(--accent-rgb), 0.15);">30.0%</div>
+                  <div class="hm-cell" style="background:rgba(var(--accent-rgb), 0.14);">29.1%</div>
+                  <div class="hm-cell" style="background:rgba(var(--accent-rgb), 0.10);">21.6%</div>
+                  <div class="hm-cell" style="background:rgba(var(--accent-rgb), 0.42);">100%</div>
+                  <div class="hm-cell" style="background:rgba(var(--accent-rgb), 0.20);">41.3%</div>
+                  <div class="hm-cell" style="background:rgba(var(--accent-rgb), 0.22);">43.2%</div>
+                  <div class="hm-cell" style="background:rgba(var(--accent-rgb), 0.19);">39.4%</div>
+                  <div class="hm-cell" style="background:rgba(var(--accent-rgb), 0.13);">26.8%</div>
+                  <div class="hm-cell" style="background:rgba(var(--accent-rgb), 0.12);">23.9%</div>
+                </div>
               </div>
-              <div class="mini-heatmap mono">
-                <div class="hm-cell" style="background:rgba(37,99,235,0.45);">100%</div>
-                <div class="hm-cell" style="background:rgba(37,99,235,0.18);">33.3%</div>
-                <div class="hm-cell" style="background:rgba(37,99,235,0.24);">44.1%</div>
-                <div class="hm-cell" style="background:rgba(37,99,235,0.16);">30.0%</div>
-                <div class="hm-cell" style="background:rgba(37,99,235,0.15);">29.1%</div>
-                <div class="hm-cell" style="background:rgba(37,99,235,0.11);">21.6%</div>
-                <div class="hm-cell" style="background:rgba(37,99,235,0.45);">100%</div>
-                <div class="hm-cell" style="background:rgba(37,99,235,0.22);">41.3%</div>
-                <div class="hm-cell" style="background:rgba(37,99,235,0.24);">43.2%</div>
-                <div class="hm-cell" style="background:rgba(37,99,235,0.21);">39.4%</div>
-                <div class="hm-cell" style="background:rgba(37,99,235,0.14);">26.8%</div>
-                <div class="hm-cell" style="background:rgba(37,99,235,0.13);">23.9%</div>
+              <div class="proj-top">
+                <span class="proj-cat">Data Analyst &middot; Customer BI</span>
+                <span class="proj-year mono">2026</span>
+              </div>
+              <h3 class="proj-title">03. E-Commerce Cohort Retention &amp; RFM Segmentation</h3>
+              <p class="proj-summary">
+                Evaluated 6,581 online orders (Rp 4.18B) across 2,400 customers to segment top-value buyers, spot churn risk, and quantify how late shipping damages reviews.
+              </p>
+              <div class="metrics-strip">
+                <div class="metric-cell"><div class="m-val mono">Rp 4.18B</div><div class="m-lbl">6,581 orders</div></div>
+                <div class="metric-cell"><div class="m-val mono">79.2%</div><div class="m-lbl">Champions + Loyal</div></div>
+                <div class="metric-cell"><div class="m-val mono">4.25&rarr;2.45&#9733;</div><div class="m-lbl">Late rating drop</div></div>
+              </div>
+              <ul class="story-list">
+                <li><span class="story-tag">Problem</span><span>Teams lacked visibility into repeat-purchase decay and why 1–2 star reviews spiked.</span></li>
+                <li><span class="story-tag">Solution</span><span>Built a 12-month cohort matrix, Python RFM quantiles, and delivery SLA SQL analysis.</span></li>
+                <li><span class="story-tag">Result</span><span>Found 274 At-Risk buyers (Rp 432.6M) and proved late shipping jumps low ratings to 55.1%.</span></li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Python</span><span class="tag">SQLite / SQL</span><span class="tag">Cohort Matrix</span><span class="tag">RFM Quantiles</span>
               </div>
             </div>
-            <div class="proj-top">
-              <span class="proj-cat">Data Analyst &bull; Customer BI</span>
-              <span class="proj-year mono">2026</span>
-            </div>
-            <h3 class="proj-title">03. E-Commerce Cohort Retention &amp; RFM Segmentation</h3>
-            <p class="proj-summary">
-              Evaluated 6,581 online orders (Rp 4.18B) across 2,400 customers to segment top-value buyers, find churn risk, and quantify how late shipping damages reviews.
-            </p>
-            <div class="metrics-strip">
-              <div class="metric-cell"><div class="m-val mono">Rp 4.18B</div><div class="m-lbl">6,581 Orders</div></div>
-              <div class="metric-cell"><div class="m-val mono">79.2%</div><div class="m-lbl">Champions + Loyal Rev</div></div>
-              <div class="metric-cell"><div class="m-val mono">4.25&rarr;2.45&#9733;</div><div class="m-lbl">Late Rating Drop</div></div>
-            </div>
-            <ul class="story-list">
-              <li><span class="story-tag">Problem</span><span>Teams lacked visibility into repeat-purchase decay and why 1–2 star reviews spiked.</span></li>
-              <li><span class="story-tag">Solution</span><span>Built a 12-month cohort matrix, Python RFM quantiles, and delivery SLA SQL analysis.</span></li>
-              <li><span class="story-tag">Result</span><span>Found 274 At-Risk buyers (Rp 432.6M) and proved late shipping jumps low ratings to 55.1%.</span></li>
-            </ul>
-            <div class="tags">
-              <span class="tag">Python</span><span class="tag">SQLite / SQL</span><span class="tag">Cohort Matrix</span><span class="tag">RFM Quantiles</span>
-            </div>
-          </div>
-          <div>
-            <div class="proj-actions">
-              <a class="btn btn-primary" href="dashboards/ecommerce-rfm-dashboard.html" target="_blank" rel="noopener noreferrer">Open Dashboard &nearr;</a>
-              <a class="btn" href="https://github.com/DaffaAhmdhan/ecommerce-cohort-rfm-analytics" target="_blank" rel="noopener noreferrer">GitHub Repo &nearr;</a>
-            </div>
-            <details class="case-study">
-              <summary>+ Show Technical Architecture &amp; SQL Query</summary>
-              <div class="case-body">
-                <p><strong>Segment Breakdown:</strong> Champions (12.0%) generate 30.7% of revenue (5.48 avg orders, 37.8d recency).</p>
-                <pre class="mono">SELECT customer_id,
+            <div>
+              <div class="proj-actions">
+                <a class="btn btn-primary" href="dashboards/ecommerce-rfm-dashboard.html" target="_blank" rel="noopener noreferrer">Open dashboard &nearr;</a>
+                <a class="btn" href="https://github.com/DaffaAhmdhan/ecommerce-cohort-rfm-analytics" target="_blank" rel="noopener noreferrer">GitHub repo &nearr;</a>
+              </div>
+              <details class="case-study">
+                <summary>+ Technical architecture &amp; SQL</summary>
+                <div class="case-body">
+                  <p>Champions (12.0%) generate 30.7% of revenue (5.48 avg orders, 37.8d recency).</p>
+                  <pre class="code-block mono">SELECT customer_id,
   CAST(julianday('2026-11-01') - julianday(MAX(order_date)) AS INTEGER) AS recency_days,
   COUNT(order_id) AS frequency, SUM(order_value_idr) AS monetary_idr
 FROM orders GROUP BY customer_id;</pre>
-              </div>
-            </details>
-          </div>
-        </article>
+                </div>
+              </details>
+            </div>
+          </article>
 
-        <!-- PROJECT 04 -->
-        <article class="project-card" data-category="data">
-          <div>
-            <div class="proj-visual">
-              <div class="vis-head mono">
-                <span><span class="vis-dot" style="background:var(--green);"></span>24H DIURNAL LOAD &amp; ANOMALY PINS</span>
-                <span>120 ANOMALIES</span>
+          <!-- PROJECT 04 -->
+          <article class="project-card" data-category="data" data-group="archive">
+            <div>
+              <div class="proj-visual">
+                <div class="vis-head mono">
+                  <span><span class="vis-dot" style="background:var(--green);"></span>24h diurnal load &amp; anomaly pins</span>
+                  <span>120 anomalies</span>
+                </div>
+                <svg viewBox="0 0 320 62" width="100%" height="62" aria-label="IoT power curve preview">
+                  <path d="M0,48 L95,48 L95,18 L225,18 L225,48 L320,48 L320,62 L0,62 Z" fill="var(--accent-soft)" />
+                  <polyline fill="none" stroke="var(--accent)" stroke-width="2" points="0,48 95,48 95,18 225,18 225,48 320,48" />
+                  <polyline fill="none" stroke="var(--green)" stroke-width="2" stroke-dasharray="4 3" points="0,42 75,35 155,22 240,32 320,42" />
+                  <circle cx="145" cy="14" r="3.5" fill="var(--red)" />
+                  <circle cx="195" cy="12" r="3.5" fill="var(--red)" />
+                </svg>
               </div>
-              <svg viewBox="0 0 320 62" width="100%" height="62" aria-label="IoT power curve preview">
-                <path d="M0,48 L95,48 L95,18 L225,18 L225,48 L320,48 L320,62 L0,62 Z" fill="rgba(37,99,235,0.12)" />
-                <polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="0,48 95,48 95,18 225,18 225,48 320,48" />
-                <polyline fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="4 3" points="0,42 75,35 155,22 240,32 320,42" />
-                <circle cx="145" cy="14" r="4" fill="#dc2626" />
-                <circle cx="195" cy="12" r="4" fill="#dc2626" />
-              </svg>
+              <div class="proj-top">
+                <span class="proj-cat">Data Analyst &middot; IoT Time-Series</span>
+                <span class="proj-year mono">2026</span>
+              </div>
+              <h3 class="proj-title">04. IoT Environmental &amp; Energy Telemetry Analytics</h3>
+              <p class="proj-summary">
+                Processed 17,280 hourly sensor logs across 4 facility rooms over 180 days to catch overheating anomalies and quantify daytime peak electricity savings.
+              </p>
+              <div class="metrics-strip">
+                <div class="metric-cell"><div class="m-val mono">57,154 kWh</div><div class="m-lbl">Rp 82.57M power</div></div>
+                <div class="metric-cell"><div class="m-val mono">120</div><div class="m-lbl">Z-score anomalies</div></div>
+                <div class="metric-cell"><div class="m-val mono">Rp 4.62M</div><div class="m-lbl">6-mo peak savings</div></div>
+              </div>
+              <ul class="story-list">
+                <li><span class="story-tag">Problem</span><span>HVAC spikes and server heat anomalies went unnoticed until breaching hard thresholds.</span></li>
+                <li><span class="story-tag">Solution</span><span>Built 24h SQL diurnal profiling and Python Z-score anomaly detection (|z| &gt; 2.5).</span></li>
+                <li><span class="story-tag">Result</span><span>Caught 120 thermal spikes (31.32&deg;C) and identified Rp 4.62M/semester pre-cooling savings.</span></li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Time-Series ETL</span><span class="tag">Z-Score Stats</span><span class="tag">SQL</span><span class="tag">Python</span>
+              </div>
             </div>
-            <div class="proj-top">
-              <span class="proj-cat">Data Analyst &bull; IoT Time-Series</span>
-              <span class="proj-year mono">2026</span>
-            </div>
-            <h3 class="proj-title">04. IoT Environmental &amp; Energy Telemetry Analytics</h3>
-            <p class="proj-summary">
-              Processed 17,280 hourly sensor logs across 4 facility rooms over 180 days to catch overheating anomalies and quantify daytime peak electricity savings.
-            </p>
-            <div class="metrics-strip">
-              <div class="metric-cell"><div class="m-val mono">57,154 kWh</div><div class="m-lbl">Rp 82.57M Power</div></div>
-              <div class="metric-cell"><div class="m-val mono">120</div><div class="m-lbl">Z-Score Anomalies</div></div>
-              <div class="metric-cell"><div class="m-val mono">Rp 4.62M</div><div class="m-lbl">6-Mo Peak Savings</div></div>
-            </div>
-            <ul class="story-list">
-              <li><span class="story-tag">Problem</span><span>HVAC spikes and server heat anomalies went unnoticed until breaching hard thresholds.</span></li>
-              <li><span class="story-tag">Solution</span><span>Built 24h SQL diurnal profiling and Python Z-score anomaly detection (|z| &gt; 2.5).</span></li>
-              <li><span class="story-tag">Result</span><span>Caught 120 thermal spikes (31.32&deg;C) and identified Rp 4.62M/semester pre-cooling savings.</span></li>
-            </ul>
-            <div class="tags">
-              <span class="tag">Time-Series ETL</span><span class="tag">Z-Score Stats</span><span class="tag">SQL</span><span class="tag">Python</span>
-            </div>
-          </div>
-          <div>
-            <div class="proj-actions">
-              <a class="btn btn-primary" href="dashboards/iot-telemetry-dashboard.html" target="_blank" rel="noopener noreferrer">Open Dashboard &nearr;</a>
-              <a class="btn" href="https://github.com/DaffaAhmdhan/iot-telemetry-anomaly-analytics" target="_blank" rel="noopener noreferrer">GitHub Repo &nearr;</a>
-            </div>
-            <details class="case-study">
-              <summary>+ Show Technical Architecture &amp; Python Logic</summary>
-              <div class="case-body">
-                <p>Server Rooms A &amp; B draw 62.8% of power; daytime draw jumps 45.9% (4.117 vs 2.822 kW).</p>
-                <pre class="mono">mean_t = sum(vals) / len(vals)
+            <div>
+              <div class="proj-actions">
+                <a class="btn btn-primary" href="dashboards/iot-telemetry-dashboard.html" target="_blank" rel="noopener noreferrer">Open dashboard &nearr;</a>
+                <a class="btn" href="https://github.com/DaffaAhmdhan/iot-telemetry-anomaly-analytics" target="_blank" rel="noopener noreferrer">GitHub repo &nearr;</a>
+              </div>
+              <details class="case-study">
+                <summary>+ Technical architecture &amp; Python logic</summary>
+                <div class="case-body">
+                  <p>Server Rooms A &amp; B draw 62.8% of power; daytime draw jumps 45.9% (4.117 vs 2.822 kW).</p>
+                  <pre class="code-block mono">mean_t = sum(vals) / len(vals)
 std_t = math.sqrt(sum((v - mean_t) ** 2 for v in vals) / len(vals))
 anomalies = [x for x in series if std_t &gt; 0 and abs(x[1] - mean_t) / std_t &gt; 2.5]</pre>
-              </div>
-            </details>
-          </div>
-        </article>
+                </div>
+              </details>
+            </div>
+          </article>
 
-        <!-- PROJECT 05 -->
-        <article class="project-card" data-category="iot">
-          <div>
-            <div class="proj-visual">
-              <div class="vis-head mono">
-                <span><span class="vis-dot" style="background:var(--green);"></span>LIVE SERVER ROOM TELEMETRY // RS FATMAWATI</span>
-                <span>ONLINE</span>
-              </div>
-              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
-                <div style="background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:8px; text-align:center;">
-                  <div class="mono" style="font-size:10px; color:var(--muted);">SHT31 TEMP</div>
-                  <div class="mono" style="font-size:16px; font-weight:800; color:var(--green);">20.8&deg;C</div>
+          <!-- PROJECT 07 -->
+          <article class="project-card" data-category="data" data-group="archive">
+            <div>
+              <div class="proj-visual">
+                <div class="vis-head mono">
+                  <span><span class="vis-dot" style="background:var(--accent);"></span>Category profitability &amp; seasonality</span>
+                  <span>Vercel live</span>
                 </div>
-                <div style="background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:8px; text-align:center;">
-                  <div class="mono" style="font-size:10px; color:var(--muted);">HUMIDITY</div>
-                  <div class="mono" style="font-size:16px; font-weight:800; color:var(--accent);">48.2%</div>
-                </div>
-                <div style="background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:8px; text-align:center;">
-                  <div class="mono" style="font-size:10px; color:var(--muted);">BOT TICKET</div>
-                  <div class="mono" style="font-size:14px; font-weight:800; color:var(--text);">#TCK OK</div>
+                <div class="mini-bars">
+                  <div class="mini-bar-row"><span class="mono">Electronics</span><div class="mini-track"><div class="mini-fill" style="width:86%; background:var(--accent);"></div></div><span class="mono">High rev</span></div>
+                  <div class="mini-bar-row"><span class="mono">Accessories</span><div class="mini-track"><div class="mini-fill" style="width:68%; background:var(--green);"></div></div><span class="mono">Top margin</span></div>
+                  <div class="mini-bar-row"><span class="mono">Home Goods</span><div class="mini-track"><div class="mini-fill" style="width:52%; background:var(--muted);"></div></div><span class="mono">Steady</span></div>
                 </div>
               </div>
-            </div>
-            <div class="proj-top">
-              <span class="proj-cat">IoT &amp; Production Ops &bull; RS Fatmawati</span>
-              <span class="proj-year mono">2026</span>
-            </div>
-            <h3 class="proj-title">05. Hospital Server Room IoT Monitor &amp; Telegram Bot (#TCK)</h3>
-            <p class="proj-summary">
-              Live hardware-to-cloud monitoring built for RS Fatmawati's server room, tracking temperature/humidity 24/7 and dispatching photo-verified Telegram tickets.
-            </p>
-            <div class="metrics-strip">
-              <div class="metric-cell"><div class="m-val mono">24/7 Live</div><div class="m-lbl">Continuous Telemetry</div></div>
-              <div class="metric-cell"><div class="m-val mono">30 Years</div><div class="m-lbl">SQL Daily Rollup</div></div>
-              <div class="metric-cell"><div class="m-val mono">#TCK Bot</div><div class="m-lbl">Photo-Verified Close</div></div>
-            </div>
-            <ul class="story-list">
-              <li><span class="story-tag">Problem</span><span>AC faults risked clinical downtime if no one manually checked the server room thermometer.</span></li>
-              <li><span class="story-tag">Solution</span><span>Wired ESP8266 + SHT31 to Next.js &amp; Supabase SQL with a two-way Telegram incident bot.</span></li>
-              <li><span class="story-tag">Result</span><span>Real-time alerts where tickets stay open until technicians reply with on-site photo proof.</span></li>
-            </ul>
-            <div class="tags">
-              <span class="tag">ESP8266</span><span class="tag">SHT31</span><span class="tag">Next.js</span><span class="tag">Supabase SQL</span><span class="tag">Telegram API</span>
-            </div>
-          </div>
-          <div>
-            <div class="proj-actions">
-              <a class="btn btn-primary" href="https://nextjs-app-ten-blue.vercel.app" target="_blank" rel="noopener noreferrer">Open Live App &nearr;</a>
-              <a class="btn" href="https://github.com/DaffaAhmdhan/pemantauan-suhu-esp8266" target="_blank" rel="noopener noreferrer">GitHub Repo &nearr;</a>
-            </div>
-            <details class="case-study">
-              <summary>+ Show 30-Year SQL Retention Architecture</summary>
-              <div class="case-body">
-                <p>Daily cron rolls up raw minute-level logs into compact daily min/avg/max rows before pruning old raw rows to stay within free-tier storage for 30 years.</p>
-                <pre class="mono">INSERT INTO daily_telemetry_summary (log_date, min_t, avg_t, max_t)
-SELECT DATE(created_at), MIN(temp), AVG(temp), MAX(temp)
-FROM raw_sensor_logs WHERE created_at &lt; NOW() - INTERVAL '7 days'
-GROUP BY DATE(created_at);</pre>
+              <div class="proj-top">
+                <span class="proj-cat">Data Analyst &middot; Retail BI</span>
+                <span class="proj-year mono">2026</span>
               </div>
-            </details>
-          </div>
-        </article>
+              <h3 class="proj-title">07. Online Retail Sales &amp; Profitability BI Portfolio</h3>
+              <p class="proj-summary">
+                Interactive retail analytics web app focused on cleaning invoice exports, spotting seasonal demand peaks, and ranking product categories by net margin.
+              </p>
+              <ul class="story-list">
+                <li><span class="story-tag">Problem</span><span>Raw invoice exports had duplicate rows and negative returns distorting revenue totals.</span></li>
+                <li><span class="story-tag">Solution</span><span>Cleaned datasets in Python/Pandas &amp; SQL and published category margin visualizations.</span></li>
+                <li><span class="story-tag">Result</span><span>Live web portfolio highlighting high-margin SKUs and seasonal demand windows.</span></li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">SQL</span><span class="tag">Vercel</span>
+              </div>
+            </div>
+            <div>
+              <div class="proj-actions">
+                <a class="btn btn-primary" href="https://sales-analysis-portfolio.vercel.app" target="_blank" rel="noopener noreferrer">Open live demo &nearr;</a>
+                <a class="btn" href="https://github.com/DaffaAhmdhan/sales-analysis-portfolio" target="_blank" rel="noopener noreferrer">GitHub repo &nearr;</a>
+              </div>
+              <details class="case-study">
+                <summary>+ Data hygiene &amp; scope</summary>
+                <div class="case-body">
+                  <p>Strips malformed timestamps, cancels/returns, and duplicate invoice rows before computing gross margin per category and channel share.</p>
+                </div>
+              </details>
+            </div>
+          </article>
 
-        <!-- PROJECT 06 -->
-        <article class="project-card" data-category="it">
-          <div>
-            <div class="proj-visual">
-              <div class="vis-head mono">
-                <span><span class="vis-dot" style="background:var(--green);"></span>UNATTENDED PROVISIONING CONSOLE</span>
-                <span>&lt; 15 MIN</span>
+          <!-- PROJECT 08 -->
+          <article class="project-card" data-category="data" data-group="archive">
+            <div>
+              <div class="proj-visual">
+                <div class="vis-head mono">
+                  <span><span class="vis-dot" style="background:var(--amber);"></span>ACS census demographic explorer</span>
+                  <span>React / TS</span>
+                </div>
+                <div class="mini-bars">
+                  <div class="mini-bar-row"><span class="mono">Income tier</span><div class="mini-track"><div class="mini-fill" style="width:74%; background:var(--accent);"></div></div><span class="mono">ACS</span></div>
+                  <div class="mini-bar-row"><span class="mono">Poverty rate</span><div class="mini-track"><div class="mini-fill" style="width:44%; background:var(--amber);"></div></div><span class="mono">Regional</span></div>
+                  <div class="mini-bar-row"><span class="mono">Education</span><div class="mini-track"><div class="mini-fill" style="width:62%; background:var(--green);"></div></div><span class="mono">Correlated</span></div>
+                </div>
               </div>
-              <div class="terminal-preview mono">
-                <div>&gt; setup-komputer-baru.bat --unattended</div>
-                <div style="color:#34d399;">[OK] MicroDicom + RadiAnt DICOM installed (/S)</div>
-                <div style="color:#34d399;">[OK] BPJS Fingerprint SDK + Radmin silent MSI</div>
-                <div style="color:#60a5fa;">[DONE] Clinical workstation ready (14m 12s)</div>
+              <div class="proj-top">
+                <span class="proj-cat">Data Visualization &middot; Public Census Data</span>
+                <span class="proj-year mono">2026</span>
+              </div>
+              <h3 class="proj-title">08. ACS Poverty &amp; Socio-Economic Demographic Explorer</h3>
+              <p class="proj-summary">
+                Interactive React &amp; TypeScript visualization app built to explore American Community Survey (ACS) census indicators and compare regional poverty metrics.
+              </p>
+              <ul class="story-list">
+                <li><span class="story-tag">Problem</span><span>Multi-dimensional census spreadsheets are slow and difficult to compare visually.</span></li>
+                <li><span class="story-tag">Solution</span><span>Built an interactive TypeScript + React web explorer with filterable socio-economic views.</span></li>
+                <li><span class="story-tag">Result</span><span>Deployed live on Vercel for instant demographic and income-disparity exploration.</span></li>
+              </ul>
+              <div class="tags">
+                <span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Data Viz</span><span class="tag">ACS Census</span><span class="tag">Vercel</span>
               </div>
             </div>
-            <div class="proj-top">
-              <span class="proj-cat">IT Operations &bull; Windows Automation</span>
-              <span class="proj-year mono">2025 – 2026</span>
-            </div>
-            <h3 class="proj-title">06. Automated Hospital PC Deployment Suite (setup-komputer-baru.bat)</h3>
-            <p class="proj-summary">
-              Zero-touch Windows provisioning script built for RS Fatmawati to transform a fresh PC into a compliant hospital clinical workstation without manual clicking.
-            </p>
-            <div class="metrics-strip">
-              <div class="metric-cell"><div class="m-val mono">&lt; 15 min</div><div class="m-lbl">Down from ~90m setup</div></div>
-              <div class="metric-cell"><div class="m-val mono">Silent MSI</div><div class="m-lbl">Zero-Touch Installs</div></div>
-              <div class="metric-cell"><div class="m-val mono">DICOM/BPJS</div><div class="m-lbl">Clinical Ready</div></div>
-            </div>
-            <ul class="story-list">
-              <li><span class="story-tag">Problem</span><span>Manual clinical PC setup took ~90m and led to missing DICOM codecs or BPJS biometric drivers.</span></li>
-              <li><span class="story-tag">Solution</span><span>Built Batch &amp; PowerShell scripts for silent installation of MicroDicom, BPJS SDKs, Radmin, and Office.</span></li>
-              <li><span class="story-tag">Result</span><span>Cut deployment time by &gt;80% with zero configuration drift across hospital units.</span></li>
-            </ul>
-            <div class="tags">
-              <span class="tag">Windows Batch</span><span class="tag">PowerShell</span><span class="tag">Silent MSI/EXE</span><span class="tag">DICOM / BPJS</span>
-            </div>
-          </div>
-          <div>
-            <div class="proj-actions">
-              <span class="mono" style="font-size:12.5px; color:var(--green); font-weight:600;">&#10003; Active Internal Hospital Tool</span>
-            </div>
-            <details class="case-study">
-              <summary>+ Show Unattended Script Pattern</summary>
-              <div class="case-body">
-                <pre class="mono">@echo off
-start /wait "" "%~dp0pkg\MicroDicom-setup.exe" /S
-msiexec /i "%~dp0pkg\bpjs-fingerprint.msi" /qn /norestart
-powercfg -change -standby-timeout-ac 0</pre>
+            <div>
+              <div class="proj-actions">
+                <a class="btn btn-primary" href="https://acs-poverty-portfolio.vercel.app" target="_blank" rel="noopener noreferrer">Open live demo &nearr;</a>
+                <a class="btn" href="https://github.com/DaffaAhmdhan/acs-poverty-portfolio" target="_blank" rel="noopener noreferrer">GitHub repo &nearr;</a>
               </div>
-            </details>
-          </div>
-        </article>
+              <details class="case-study">
+                <summary>+ Technical details &amp; indicators</summary>
+                <div class="case-body">
+                  <p>Visualizes poverty rates alongside household income brackets, education tiers, and geographic variance from ACS survey releases.</p>
+                </div>
+              </details>
+            </div>
+          </article>
 
-        <!-- PROJECT 07 -->
-        <article class="project-card" data-category="data">
-          <div>
-            <div class="proj-visual">
-              <div class="vis-head mono">
-                <span><span class="vis-dot" style="background:var(--accent);"></span>CATEGORY PROFITABILITY &amp; SEASONALITY</span>
-                <span>VERCEL LIVE</span>
+          <!-- PROJECT 09 -->
+          <article class="project-card" data-category="research" data-group="archive">
+            <div>
+              <div class="proj-visual">
+                <div class="vis-head mono">
+                  <span><span class="vis-dot" style="background:var(--accent);"></span>Micro-Doppler radar signal waveform</span>
+                  <span>60–64 GHz</span>
+                </div>
+                <svg viewBox="0 0 320 56" width="100%" height="56" aria-label="Radar waveform preview">
+                  <polyline fill="none" stroke="var(--accent)" stroke-width="2" points="0,28 16,26 32,31 48,14 64,44 80,10 96,46 112,20 128,36 144,28 160,26 176,12 192,45 208,8 224,48 240,18 256,38 272,27 288,29 304,25 320,28" />
+                  <line x1="0" y1="28" x2="320" y2="28" stroke="var(--muted)" stroke-dasharray="3 3" stroke-width="1" />
+                </svg>
               </div>
-              <div class="mini-bars">
-                <div class="mini-bar-row"><span class="mono">Electronics</span><div class="mini-track"><div class="mini-fill" style="width:86%; background:#2563eb;"></div></div><span class="mono">High Rev</span></div>
-                <div class="mini-bar-row"><span class="mono">Accessories</span><div class="mini-track"><div class="mini-fill" style="width:68%; background:#059669;"></div></div><span class="mono">Top Margin</span></div>
-                <div class="mini-bar-row"><span class="mono">Home Goods</span><div class="mini-track"><div class="mini-fill" style="width:52%; background:#64748b;"></div></div><span class="mono">Steady</span></div>
+              <div class="proj-top">
+                <span class="proj-cat">AI Research &middot; Published Journal (ARMADA)</span>
+                <span class="proj-year mono">2026</span>
+              </div>
+              <h3 class="proj-title">09. Hybrid Spatial-Temporal Deep Learning for FMCW Radar HAR</h3>
+              <p class="proj-summary">
+                Published international research using millimeter-wave radar signals (instead of optical cameras) to classify human activity and falls while preserving privacy.
+              </p>
+              <ul class="story-list">
+                <li><span class="story-tag">Problem</span><span>Optical cameras fail in darkness and raise patient privacy issues in clinical rooms.</span></li>
+                <li><span class="story-tag">Solution</span><span>Built a Range/Doppler FFT pipeline (TI IWR6843AOPEVM) and benchmarked 4 PyTorch models.</span></li>
+                <li><span class="story-tag">Result</span><span>Published in ARMADA International Journal (Vol. 4, No. 7, DOI 10.55681/armada.v4i7.3001).</span></li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">FMCW Radar</span><span class="tag">FFT DSP</span><span class="tag">3D CNN-LSTM</span>
               </div>
             </div>
-            <div class="proj-top">
-              <span class="proj-cat">Data Analyst &bull; Retail BI</span>
-              <span class="proj-year mono">2026</span>
-            </div>
-            <h3 class="proj-title">07. Online Retail Sales &amp; Profitability BI Portfolio</h3>
-            <p class="proj-summary">
-              Interactive retail analytics web app focused on cleaning invoice exports, spotting seasonal demand peaks, and ranking product categories by true profit margin.
-            </p>
-            <ul class="story-list">
-              <li><span class="story-tag">Problem</span><span>Raw invoice exports had duplicate rows and negative returns distorting revenue totals.</span></li>
-              <li><span class="story-tag">Solution</span><span>Cleaned datasets in Python/Pandas &amp; SQL and published category margin visualizations.</span></li>
-              <li><span class="story-tag">Result</span><span>Live web portfolio highlighting high-margin SKUs and seasonal demand windows.</span></li>
-            </ul>
-            <div class="tags">
-              <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">SQL</span><span class="tag">Vercel</span>
-            </div>
-          </div>
-          <div>
-            <div class="proj-actions">
-              <a class="btn btn-primary" href="https://sales-analysis-portfolio.vercel.app" target="_blank" rel="noopener noreferrer">Open Live Demo &nearr;</a>
-              <a class="btn" href="https://github.com/DaffaAhmdhan/sales-analysis-portfolio" target="_blank" rel="noopener noreferrer">GitHub Repo &nearr;</a>
-            </div>
-            <details class="case-study">
-              <summary>+ Show Data Hygiene &amp; Scope</summary>
-              <div class="case-body">
-                <p>Strips malformed timestamps, cancels/returns, and duplicate invoice rows before computing gross margin per category and channel share.</p>
+            <div>
+              <div class="proj-actions">
+                <a class="btn btn-primary" href="https://doi.org/10.55681/armada.v4i7.3001" target="_blank" rel="noopener noreferrer">Read journal paper &nearr;</a>
               </div>
-            </details>
-          </div>
-        </article>
+              <details class="case-study">
+                <summary>+ Signal processing &amp; model benchmark</summary>
+                <div class="case-body">
+                  <p>Converts raw 60–64 GHz radar ADC cubes through 1D Range FFT &rarr; 2D Doppler FFT &rarr; micro-Doppler spectrograms, benchmarking 3D CNN-LSTM, Bi-LSTM, Dilated Conv, and Hybrid Ensemble models.</p>
+                </div>
+              </details>
+            </div>
+          </article>
 
-        <!-- PROJECT 08 -->
-        <article class="project-card" data-category="data">
-          <div>
-            <div class="proj-visual">
-              <div class="vis-head mono">
-                <span><span class="vis-dot" style="background:var(--amber);"></span>ACS CENSUS DEMOGRAPHIC EXPLORER</span>
-                <span>REACT / TS</span>
+          <!-- PROJECT 10 -->
+          <article class="project-card" data-category="iot" data-group="archive">
+            <div>
+              <div class="proj-visual">
+                <div class="vis-head mono">
+                  <span><span class="vis-dot" style="background:var(--green);"></span>Finite state machine flow</span>
+                  <span>SINTA 5</span>
+                </div>
+                <div class="fsm-strip mono">
+                  <span class="fsm-node">IDLE</span>
+                  <span>&rarr;</span>
+                  <span class="fsm-node" style="background:var(--accent-bg); color:var(--accent); border-color:var(--accent);">RFID</span>
+                  <span>&rarr;</span>
+                  <span class="fsm-node">MLX90614</span>
+                  <span>&rarr;</span>
+                  <span class="fsm-node" style="background:var(--green-bg); color:var(--green); border-color:var(--green);">LOG</span>
+                </div>
               </div>
-              <div class="mini-bars">
-                <div class="mini-bar-row"><span class="mono">Income Tier</span><div class="mini-track"><div class="mini-fill" style="width:74%; background:#2563eb;"></div></div><span class="mono">ACS</span></div>
-                <div class="mini-bar-row"><span class="mono">Poverty Rate</span><div class="mini-track"><div class="mini-fill" style="width:44%; background:#b45309;"></div></div><span class="mono">Regional</span></div>
-                <div class="mini-bar-row"><span class="mono">Education</span><div class="mini-track"><div class="mini-fill" style="width:62%; background:#059669;"></div></div><span class="mono">Correlated</span></div>
+              <div class="proj-top">
+                <span class="proj-cat">Embedded Systems &middot; SINTA 5 Journal</span>
+                <span class="proj-year mono">2023</span>
+              </div>
+              <h3 class="proj-title">10. Contactless Body Temp IoT Scanner with Finite State Machine</h3>
+              <p class="proj-summary">
+                Built and deployed an automated RFID + infrared temperature scanner for SMA Al-Kenzie Bandung, pairing student ID taps with contactless body temperature checks.
+              </p>
+              <ul class="story-list">
+                <li><span class="story-tag">Problem</span><span>Manual morning temperature checks slowed entry queues and lacked digital attendance logs.</span></li>
+                <li><span class="story-tag">Solution</span><span>Combined MLX90614 IR sensor + RFID RC522 under a deterministic C++ Finite State Machine.</span></li>
+                <li><span class="story-tag">Result</span><span>Deployed at SMA Al-Kenzie Bandung and published in SINTA 5 journal JPkMN (Vol. 4 No. 2).</span></li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Arduino / C++</span><span class="tag">MLX90614</span><span class="tag">RFID RC522</span><span class="tag">FSM</span><span class="tag">SINTA 5</span>
               </div>
             </div>
-            <div class="proj-top">
-              <span class="proj-cat">Data Visualization &bull; Public Census Data</span>
-              <span class="proj-year mono">2026</span>
-            </div>
-            <h3 class="proj-title">08. ACS Poverty &amp; Socio-Economic Demographic Explorer</h3>
-            <p class="proj-summary">
-              Interactive React &amp; TypeScript visualization app built to explore American Community Survey (ACS) census indicators and compare regional poverty metrics side by side.
-            </p>
-            <ul class="story-list">
-              <li><span class="story-tag">Problem</span><span>Multi-dimensional census spreadsheets are slow and difficult to compare visually.</span></li>
-              <li><span class="story-tag">Solution</span><span>Built an interactive TypeScript + React web explorer with filterable socio-economic views.</span></li>
-              <li><span class="story-tag">Result</span><span>Deployed live on Vercel for instant demographic and income-disparity exploration.</span></li>
-            </ul>
-            <div class="tags">
-              <span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Data Viz</span><span class="tag">ACS Census</span><span class="tag">Vercel</span>
-            </div>
-          </div>
-          <div>
-            <div class="proj-actions">
-              <a class="btn btn-primary" href="https://acs-poverty-portfolio.vercel.app" target="_blank" rel="noopener noreferrer">Open Live Demo &nearr;</a>
-              <a class="btn" href="https://github.com/DaffaAhmdhan/acs-poverty-portfolio" target="_blank" rel="noopener noreferrer">GitHub Repo &nearr;</a>
-            </div>
-            <details class="case-study">
-              <summary>+ Show Technical Details &amp; Indicators</summary>
-              <div class="case-body">
-                <p>Visualizes poverty rates alongside household income brackets, education tiers, and geographic variance from ACS survey releases.</p>
+            <div>
+              <div class="proj-actions">
+                <a class="btn" href="https://github.com/DaffaAhmdhan/Sistem-Tertanam-" target="_blank" rel="noopener noreferrer">GitHub FSM repo &nearr;</a>
               </div>
-            </details>
-          </div>
-        </article>
+              <details class="case-study">
+                <summary>+ Finite state machine flow</summary>
+                <div class="case-body">
+                  <pre class="code-block mono">IDLE -&gt; RFID_AUTH -&gt; TEMP_SAMPLE (MLX90614) -&gt; THRESHOLD_EVAL -&gt; LOG_DISPLAY</pre>
+                </div>
+              </details>
+            </div>
+          </article>
 
-        <!-- PROJECT 09 -->
-        <article class="project-card" data-category="research">
-          <div>
-            <div class="proj-visual">
-              <div class="vis-head mono">
-                <span><span class="vis-dot" style="background:var(--accent);"></span>MICRO-DOPPLER RADAR SIGNAL WAVEFORM</span>
-                <span>60–64 GHZ</span>
-              </div>
-              <svg viewBox="0 0 320 56" width="100%" height="56" aria-label="Radar waveform preview">
-                <polyline fill="none" stroke="#2563eb" stroke-width="2" points="0,28 16,26 32,31 48,14 64,44 80,10 96,46 112,20 128,36 144,28 160,26 176,12 192,45 208,8 224,48 240,18 256,38 272,27 288,29 304,25 320,28" />
-                <line x1="0" y1="28" x2="320" y2="28" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1" />
-              </svg>
-            </div>
-            <div class="proj-top">
-              <span class="proj-cat">AI Research &bull; Published Journal (ARMADA)</span>
-              <span class="proj-year mono">2026</span>
-            </div>
-            <h3 class="proj-title">09. Hybrid Spatial-Temporal Deep Learning for FMCW Radar HAR</h3>
-            <p class="proj-summary">
-              Published international research using millimeter-wave radar signals (instead of cameras) to classify human activity and falls while preserving privacy.
-            </p>
-            <ul class="story-list">
-              <li><span class="story-tag">Problem</span><span>Optical cameras fail in darkness and raise patient privacy issues in clinical rooms.</span></li>
-              <li><span class="story-tag">Solution</span><span>Built a Range/Doppler FFT pipeline (TI IWR6843AOPEVM) and benchmarked 4 PyTorch models.</span></li>
-              <li><span class="story-tag">Result</span><span>Published in ARMADA International Journal (Vol. 4, No. 7, DOI 10.55681/armada.v4i7.3001).</span></li>
-            </ul>
-            <div class="tags">
-              <span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">FMCW Radar</span><span class="tag">FFT DSP</span><span class="tag">3D CNN-LSTM</span>
-            </div>
-          </div>
-          <div>
-            <div class="proj-actions">
-              <a class="btn btn-primary" href="https://doi.org/10.55681/armada.v4i7.3001" target="_blank" rel="noopener noreferrer">Read Journal Paper &nearr;</a>
-            </div>
-            <details class="case-study">
-              <summary>+ Show Signal Processing &amp; Model Benchmark</summary>
-              <div class="case-body">
-                <p>Converts raw 60–64 GHz radar ADC cubes through 1D Range FFT &rarr; 2D Doppler FFT &rarr; micro-Doppler spectrograms, benchmarking 3D CNN-LSTM, Bi-LSTM, Dilated Conv, and Hybrid Ensemble models.</p>
-              </div>
-            </details>
-          </div>
-        </article>
+        </div>
+      </div>
 
-        <!-- PROJECT 10 -->
-        <article class="project-card" data-category="iot">
-          <div>
-            <div class="proj-visual">
-              <div class="vis-head mono">
-                <span><span class="vis-dot" style="background:var(--green);"></span>FINITE STATE MACHINE FLOW</span>
-                <span>SINTA 5</span>
-              </div>
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:4px; font-size:10px; font-weight:700;" class="mono">
-                <span style="padding:5px 7px; border-radius:5px; background:var(--surface); border:1px solid var(--border);">IDLE</span>
-                <span>&rarr;</span>
-                <span style="padding:5px 7px; border-radius:5px; background:var(--accent-bg); color:var(--accent); border:1px solid var(--accent);">RFID</span>
-                <span>&rarr;</span>
-                <span style="padding:5px 7px; border-radius:5px; background:var(--surface); border:1px solid var(--border);">MLX90614</span>
-                <span>&rarr;</span>
-                <span style="padding:5px 7px; border-radius:5px; background:var(--green-bg); color:var(--green); border:1px solid var(--green);">LOG</span>
-              </div>
-            </div>
-            <div class="proj-top">
-              <span class="proj-cat">Embedded Systems &bull; SINTA 5 Journal</span>
-              <span class="proj-year mono">2023</span>
-            </div>
-            <h3 class="proj-title">10. Contactless Body Temp IoT Scanner with Finite State Machine</h3>
-            <p class="proj-summary">
-              Built and deployed an automated RFID + infrared temperature scanner for SMA Al-Kenzie Bandung, pairing student ID taps with contactless body temperature checks.
-            </p>
-            <ul class="story-list">
-              <li><span class="story-tag">Problem</span><span>Manual morning temperature checks slowed entry queues and lacked digital attendance logs.</span></li>
-              <li><span class="story-tag">Solution</span><span>Combined MLX90614 IR sensor + RFID RC522 under a deterministic C++ Finite State Machine.</span></li>
-              <li><span class="story-tag">Result</span><span>Deployed at SMA Al-Kenzie Bandung and published in SINTA 5 journal JPkMN (Vol. 4 No. 2).</span></li>
-            </ul>
-            <div class="tags">
-              <span class="tag">Arduino / C++</span><span class="tag">MLX90614</span><span class="tag">RFID RC522</span><span class="tag">FSM</span><span class="tag">SINTA 5</span>
-            </div>
-          </div>
-          <div>
-            <div class="proj-actions">
-              <a class="btn" href="https://github.com/DaffaAhmdhan/Sistem-Tertanam-" target="_blank" rel="noopener noreferrer">GitHub FSM Repo &nearr;</a>
-            </div>
-            <details class="case-study">
-              <summary>+ Show Finite State Machine Flow</summary>
-              <div class="case-body">
-                <pre class="mono">IDLE -&gt; RFID_AUTH -&gt; TEMP_SAMPLE (MLX90614) -&gt; THRESHOLD_EVAL -&gt; LOG_DISPLAY</pre>
-              </div>
-            </details>
-          </div>
-        </article>
-
+      <div class="empty-state" id="emptyProjectsMsg">
+        No projects match the current category and search filter.
       </div>
     </section>
 
     <!-- Work Experience -->
     <section id="experience" class="block">
       <div class="section-head">
-        <div class="kicker">Career Timeline</div>
-        <h2>Work Experience</h2>
+        <div class="kicker">Career timeline</div>
+        <h2>Work experience</h2>
         <p>Hands-on roles across hospital IT operations, village digitalization, telecom network support, and university research.</p>
       </div>
 
-      <div class="exp-list">
-        <div class="exp-card">
+      <div class="exp-timeline">
+        <div class="exp-row">
           <div>
-            <div class="exp-when">Dec 2025 – Present</div>
-            <div class="exp-where">RS Fatmawati &bull; South Jakarta</div>
+            <div class="exp-when mono">Dec 2025 – Present</div>
+            <div class="exp-where">RS Fatmawati &middot; South Jakarta</div>
           </div>
           <div>
             <h3 class="exp-role">IT Support &amp; Systems Automation</h3>
             <ul class="exp-bullets">
               <li>Built a 24/7 IoT server-room temperature/humidity monitor (ESP8266 + SHT31 + Next.js + Supabase) with 30-year SQL rollup retention.</li>
-              <li>Developed a two-way Telegram incident bot (<code>#TCK</code>) requiring photo proof before ticket closure.</li>
+              <li>Developed a two-way Telegram incident bot (<code class="mono">#TCK</code>) requiring photo proof before ticket closure.</li>
               <li>Created unattended Batch &amp; PowerShell installers for hospital PCs, DICOM viewers (MicroDicom/RadiAnt), and BPJS biometrics.</li>
               <li>Support 24/7 clinical operations across SIMRS, E-Klaim INA-CBG, Transmedic, and medical peripherals.</li>
             </ul>
           </div>
         </div>
 
-        <div class="exp-card">
+        <div class="exp-row">
           <div>
-            <div class="exp-when">Sep 2025 – Nov 2025</div>
-            <div class="exp-where">Teknisi Go &bull; Indonesia</div>
+            <div class="exp-when mono">Sep 2025 – Nov 2025</div>
+            <div class="exp-where">Teknisi Go &middot; Indonesia</div>
           </div>
           <div>
             <h3 class="exp-role">L2 Technician (Hardware &amp; Data Recovery)</h3>
@@ -1025,38 +1770,38 @@ powercfg -change -standby-timeout-ac 0</pre>
           </div>
         </div>
 
-        <div class="exp-card">
+        <div class="exp-row">
           <div>
-            <div class="exp-when">Jan 2024 – Jul 2025</div>
-            <div class="exp-where">Sindangresmi Village Gov. &bull; Sukabumi</div>
+            <div class="exp-when mono">Jan 2024 – Jul 2025</div>
+            <div class="exp-where">Sindangresmi Village Gov. &middot; Sukabumi</div>
           </div>
           <div>
             <h3 class="exp-role">IT Support &amp; Digitalization Lead</h3>
             <ul class="exp-bullets">
-              <li>Cut system downtime by <strong>40%</strong> through preventive network maintenance and proactive troubleshooting.</li>
-              <li>Improved public document processing speed by <strong>20%</strong> via workflow digitalization, reaching <strong>87.8%</strong> user adoption.</li>
+              <li>Cut system downtime by 40% through preventive network maintenance and proactive troubleshooting.</li>
+              <li>Improved public document processing speed by 20% via workflow digitalization, reaching 87.8% user adoption.</li>
             </ul>
           </div>
         </div>
 
-        <div class="exp-card">
+        <div class="exp-row">
           <div>
-            <div class="exp-when">Jun 2022 – Aug 2022</div>
-            <div class="exp-where">PT Telkom Indonesia (ASO Div.) &bull; Bogor</div>
+            <div class="exp-when mono">Jun 2022 – Aug 2022</div>
+            <div class="exp-where">PT Telkom Indonesia (ASO Div.) &middot; Bogor</div>
           </div>
           <div>
             <h3 class="exp-role">Network Operations Intern</h3>
             <ul class="exp-bullets">
-              <li>Helped reduce internet downtime by <strong>95%</strong> and resolved 98% of network issues before they reached customers.</li>
-              <li>Updated technical runbooks and documentation, accelerating technician onboarding by <strong>15%</strong>.</li>
+              <li>Helped reduce internet downtime by 95% and resolved 98% of network issues before they reached customers.</li>
+              <li>Updated technical runbooks and documentation, accelerating technician onboarding by 15%.</li>
             </ul>
           </div>
         </div>
 
-        <div class="exp-card">
+        <div class="exp-row">
           <div>
-            <div class="exp-when">Jan 2022 – Jan 2023</div>
-            <div class="exp-where">RnEST Lab, Telkom University &bull; Bandung</div>
+            <div class="exp-when mono">Jan 2022 – Jan 2023</div>
+            <div class="exp-where">RnEST Lab, Telkom University &middot; Bandung</div>
           </div>
           <div>
             <h3 class="exp-role">Head of Laboratory &amp; Research Team Lead</h3>
@@ -1072,8 +1817,8 @@ powercfg -change -standby-timeout-ac 0</pre>
     <!-- Skills -->
     <section id="skills" class="block">
       <div class="section-head">
-        <div class="kicker">Capabilities</div>
-        <h2>Skills &amp; Technical Stack</h2>
+        <div class="kicker">Technical stack</div>
+        <h2>Skills &amp; tooling</h2>
       </div>
       <div class="skills-grid">
         <div class="skill-box">
@@ -1127,19 +1872,19 @@ powercfg -change -standby-timeout-ac 0</pre>
     <!-- Education, Publications & Certifications -->
     <section id="research" class="block">
       <div class="section-head">
-        <div class="kicker">Academic &amp; Credentials</div>
-        <h2>Education, Publications &amp; Certifications</h2>
+        <div class="kicker">Credentials &amp; methodology</div>
+        <h2>Education, publications &amp; certifications</h2>
       </div>
       <div class="grid-2">
         <div class="card-box">
-          <div class="mono" style="font-size:12px; color:var(--accent); font-weight:600;">2019 – 2023 &bull; GPA 3.68 / 4.00 (Cum Laude)</div>
-          <h3 style="font-size:18px; margin:6px 0 4px;">B.Eng. in Computer Engineering (S1 Teknik Komputer)</h3>
+          <div class="mono" style="font-size:12px; color:var(--accent);">2019 – 2023 &middot; GPA 3.68 / 4.00 (Cum Laude)</div>
+          <h3 style="font-size:18px; font-weight:600; margin:6px 0 4px;">B.Eng. in Computer Engineering (S1 Teknik Komputer)</h3>
           <p style="font-size:14px; color:var(--muted); margin:0 0 12px;">Telkom University, Bandung</p>
           <p style="font-size:14px; margin:0;">
-            Thesis: <em>Design of an IoT-Based Contactless Body Temperature Detection Tool at SMA Al-Kenzie Bandung</em> (published in SINTA 5 journal JPkMN).
+            Thesis: Design of an IoT-Based Contactless Body Temperature Detection Tool at SMA Al-Kenzie Bandung (published in SINTA 5 journal JPkMN).
           </p>
-          <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;">
-          <h4 style="font-size:13px; text-transform:uppercase; letter-spacing:0.05em; margin:0 0 8px;">Verified Certifications</h4>
+          <hr class="card-divider" />
+          <h4 class="cred-subhead">Verified certifications</h4>
           <ul style="margin:0; padding-left:18px; font-size:14px;">
             <li>Google Data Analytics Specialization (2024)</li>
             <li>UC Davis — SQL for Data Science (2024)</li>
@@ -1149,72 +1894,41 @@ powercfg -change -standby-timeout-ac 0</pre>
         </div>
 
         <div class="card-box">
-          <div style="margin-bottom:16px;">
-            <span class="proj-cat">International Journal (2026)</span>
-            <h4 style="font-size:15.5px; margin:8px 0 4px;">Hybrid Spatial-Temporal Deep Learning Architectures for FMCW Radar-Based Human Activity Recognition</h4>
-            <p style="font-size:13.5px; color:var(--muted); margin:0 0 6px;">ARMADA: Jurnal Penelitian Multidisiplin, Vol. 4, No. 7</p>
-            <a class="mono" style="font-size:12.5px; color:var(--accent); font-weight:600;" href="https://doi.org/10.55681/armada.v4i7.3001" target="_blank" rel="noopener noreferrer">DOI: 10.55681/armada.v4i7.3001 &nearr;</a>
-          </div>
-          <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;">
           <div>
-            <span class="proj-cat" style="background:var(--green-bg); color:var(--green);">SINTA 5 Accredited (2023)</span>
-            <h4 style="font-size:15.5px; margin:8px 0 4px;">Desain Alat Pendeteksi Suhu Tubuh Berbasis IoT di SMA Al-Kenzie Bandung</h4>
+            <span class="proj-cat">International Journal (2026)</span>
+            <h4 style="font-size:16px; font-weight:600; margin:6px 0 4px;">Hybrid Spatial-Temporal Deep Learning Architectures for FMCW Radar-Based Human Activity Recognition</h4>
+            <p style="font-size:13.5px; color:var(--muted); margin:0 0 8px;">ARMADA: Jurnal Penelitian Multidisiplin, Vol. 4, No. 7</p>
+            <a class="mono" style="font-size:12.5px; color:var(--accent); font-weight:500; text-decoration:none;" href="https://doi.org/10.55681/armada.v4i7.3001" target="_blank" rel="noopener noreferrer">DOI: 10.55681/armada.v4i7.3001 &nearr;</a>
+          </div>
+          <hr class="card-divider" />
+          <div>
+            <span class="proj-cat" style="color:var(--green);">SINTA 5 Accredited (2023)</span>
+            <h4 style="font-size:16px; font-weight:600; margin:6px 0 4px;">Desain Alat Pendeteksi Suhu Tubuh Berbasis IoT di SMA Al-Kenzie Bandung</h4>
             <p style="font-size:13.5px; color:var(--muted); margin:0;">Journal of Community Service Nusantara (JPkMN), Vol. 4, No. 2</p>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- Documentation -->
-    <section id="documentation" class="block">
-      <div class="section-head">
-        <div class="kicker">Documentation</div>
-        <h2>How the Data Projects &amp; Portfolio Work</h2>
-        <p>
-          Every number in the 4 SQL/Python Data Analytics dashboards comes from runnable pipelines rather than static mockups.
-        </p>
-      </div>
-      <div class="grid-2">
-        <div class="card-box">
-          <h3 style="font-size:16px; margin:0 0 8px;">Pipeline Architecture</h3>
-          <pre class="snippet mono">data/generate_data.py  --&gt;  data/*.csv (raw records)
-         |
-         v
-src/run_analysis.py    --&gt;  SQLite DB + sql/*.sql
-         |
-         v
-output/*_metrics.json  --&gt;  dashboards/*.html (Chart.js)</pre>
-          <p style="font-size:14px; margin:12px 0 0;">
-            Read the complete guide, schemas, and project changelog in <a href="DOCUMENTATION.md" target="_blank" style="color:var(--accent); font-weight:600;">DOCUMENTATION.md &nearr;</a>.
-          </p>
+      <div class="method-callout">
+        <div>
+          <strong style="color:var(--text); font-weight:600; font-size:15px;">Reproducible analytics methodology</strong>
+          <p>Every metric across the four interactive dashboards is generated by SQLite and Python pipelines (<span class="mono">data/generate_data.py</span> &rarr; <span class="mono">src/run_analysis.py</span> &rarr; <span class="mono">dashboards/*.html</span>) with schemas documented in full.</p>
         </div>
-
-        <div class="card-box">
-          <h3 style="font-size:16px; margin:0 0 8px;">Reproduce Locally</h3>
-          <pre class="snippet mono"># Serve portfolio + dashboards
-python -m http.server 8085 --directory portfolio
-
-# Re-run Hospital Ops pipeline
-python projects/hospital-clinical-ops-analytics/data/generate_data.py
-python projects/hospital-clinical-ops-analytics/src/run_analysis.py</pre>
-          <p style="font-size:14px; margin:12px 0 0;">
-            Theme preference (<code>light</code> / <code>dark</code>) is stored in <code>localStorage('daffa_theme_v2')</code> and synced across this page and all 4 dashboards.
-          </p>
-        </div>
+        <a class="btn" href="DOCUMENTATION.md" target="_blank" rel="noopener noreferrer">Read technical docs &nearr;</a>
       </div>
     </section>
 
     <!-- Contact -->
     <section id="contact" class="block" style="border-bottom:none;">
-      <div class="card-box" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:20px;">
+      <div class="contact-card">
         <div>
           <div class="kicker">Contact</div>
-          <h2 style="font-size:24px; margin:4px 0 6px;">Let's Connect</h2>
+          <h2 style="font-size:24px; font-weight:500; margin:4px 0 8px;">Get in touch</h2>
           <p style="margin:0; font-size:14.5px; color:var(--body); max-width:54ch;">
             Based in Kalibaru, Cilodong, Depok (Jabodetabek). Open to Data Analyst, BI, IT Operations, and IoT Systems opportunities.
           </p>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <a class="btn btn-primary" href="mailto:daffaahmadhan@gmail.com">daffaahmadhan@gmail.com</a>
           <a class="btn" href="https://wa.me/6287871367608" target="_blank" rel="noopener noreferrer">WhatsApp (087871367608)</a>
           <a class="btn" href="https://www.linkedin.com/in/daffa-ahmadhan-khusumah" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
@@ -1225,7 +1939,8 @@ python projects/hospital-clinical-ops-analytics/src/run_analysis.py</pre>
   </main>
 
   <footer class="wrap">
-    &copy; 2026 Daffa Ahmadhan Khusumah &bull; <a href="DOCUMENTATION.md" style="color:var(--accent); font-weight:600;">Full Technical Documentation</a>
+    <span>&copy; 2026 Daffa Ahmadhan Khusumah</span>
+    <span><a href="DOCUMENTATION.md" target="_blank" rel="noopener noreferrer">Technical documentation</a> &middot; <a href="https://github.com/DaffaAhmdhan" target="_blank" rel="noopener noreferrer">GitHub</a></span>
   </footer>
 
   <script>
@@ -1235,7 +1950,7 @@ python projects/hospital-clinical-ops-analytics/src/run_analysis.py</pre>
     const themeToggle = document.getElementById('themeToggle');
 
     function syncThemeLabel() {
-      themeToggle.textContent = root.getAttribute('data-theme') === 'light' ? 'Dark Mode' : 'Light Mode';
+      themeToggle.textContent = root.getAttribute('data-theme') === 'light' ? 'Dark mode' : 'Light mode';
     }
     syncThemeLabel();
 
@@ -1247,12 +1962,30 @@ python projects/hospital-clinical-ops-analytics/src/run_analysis.py</pre>
     });
 
     function toggleDropdown() {
-      document.getElementById('cvDropdown').classList.toggle('open');
+      const dd = document.getElementById('cvDropdown');
+      const isOpen = dd.classList.toggle('open');
+      document.getElementById('cvDropdownBtn').setAttribute('aria-expanded', String(isOpen));
     }
+
     document.addEventListener('click', (e) => {
       const dd = document.getElementById('cvDropdown');
-      if (!dd.contains(e.target)) dd.classList.remove('open');
+      if (!dd.contains(e.target)) {
+        dd.classList.remove('open');
+        document.getElementById('cvDropdownBtn').setAttribute('aria-expanded', 'false');
+      }
     });
+
+    function toggleMobileNav() {
+      const nav = document.getElementById('mobileNav');
+      const btn = document.getElementById('mobileMenuBtn');
+      const isOpen = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    function closeMobileNav() {
+      document.getElementById('mobileNav').classList.remove('open');
+      document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', 'false');
+    }
 
     let activeCategory = 'all';
     function filterProjects(category, btn) {
@@ -1268,11 +2001,29 @@ python projects/hospital-clinical-ops-analytics/src/run_analysis.py</pre>
 
     function updateVisibleProjects() {
       const query = document.getElementById('projectSearch').value.trim().toLowerCase();
+      let featuredShown = 0;
+      let archiveShown = 0;
+
       document.querySelectorAll('.project-card').forEach(card => {
         const catMatch = activeCategory === 'all' || card.getAttribute('data-category') === activeCategory;
         const textMatch = !query || card.innerText.toLowerCase().includes(query);
-        card.style.display = (catMatch && textMatch) ? 'flex' : 'none';
+        const visible = catMatch && textMatch;
+        const isFeatured = card.getAttribute('data-group') === 'featured';
+
+        if (visible) {
+          card.style.display = isFeatured ? '' : 'flex';
+          if (isFeatured) featuredShown++;
+          else archiveShown++;
+        } else {
+          card.style.display = 'none';
+        }
       });
+
+      document.getElementById('featuredGroup').style.display = featuredShown > 0 ? '' : 'none';
+      document.getElementById('archiveGroup').style.display = archiveShown > 0 ? '' : 'none';
+      document.getElementById('featuredCount').textContent = `${featuredShown} ${featuredShown === 1 ? 'project' : 'projects'}`;
+      document.getElementById('archiveCount').textContent = `${archiveShown} ${archiveShown === 1 ? 'project' : 'projects'}`;
+      document.getElementById('emptyProjectsMsg').style.display = (featuredShown + archiveShown === 0) ? 'block' : 'none';
     }
 
     let expandedAll = false;
